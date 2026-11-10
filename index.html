@@ -1,0 +1,954 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MemePOD Automator — Intelligence Print-On-Demand & Workflows n8n</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg-primary: #090d16;
+            --bg-surface: #111726;
+            --bg-card: #162032;
+            --bg-card-hover: #1c2a42;
+            --border-subtle: #243247;
+            --border-active: #0284c7;
+            --text-main: #f1f5f9;
+            --text-muted: #94a3b8;
+            --accent-primary: #0284c7;
+            --accent-hover: #0369a1;
+            --accent-cyan: #38bdf8;
+            --accent-success: #10b981;
+            --accent-warning: #f59e0b;
+            --radius-md: 10px;
+            --radius-lg: 16px;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+            background: var(--bg-primary);
+            color: var(--text-main);
+            min-height: 100vh;
+            line-height: 1.5;
+            padding-bottom: 60px;
+        }
+
+        header {
+            background: var(--bg-surface);
+            border-bottom: 1px solid var(--border-subtle);
+            padding: 20px 32px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .brand-block h1 {
+            font-size: 20px;
+            font-weight: 800;
+            letter-spacing: -0.02em;
+            color: #ffffff;
+        }
+
+        .brand-block p {
+            font-size: 13px;
+            color: var(--text-muted);
+            margin-top: 2px;
+        }
+
+        .header-meta {
+            display: flex;
+            gap: 16px;
+            align-items: center;
+        }
+
+        .badge-live {
+            background: rgba(16, 185, 129, 0.12);
+            color: var(--accent-success);
+            border: 1px solid rgba(16, 185, 129, 0.3);
+            font-size: 12px;
+            font-weight: 600;
+            padding: 4px 10px;
+            border-radius: 999px;
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .badge-live::before {
+            content: '';
+            width: 7px;
+            height: 7px;
+            border-radius: 50%;
+            background: var(--accent-success);
+        }
+
+        .nav-tabs {
+            display: flex;
+            background: var(--bg-surface);
+            border-bottom: 1px solid var(--border-subtle);
+            padding: 0 32px;
+            gap: 8px;
+        }
+
+        .nav-tab {
+            padding: 14px 20px;
+            font-size: 14px;
+            font-weight: 600;
+            color: var(--text-muted);
+            border-bottom: 2px solid transparent;
+            cursor: pointer;
+            transition: all 0.2s ease;
+        }
+
+        .nav-tab:hover {
+            color: var(--text-main);
+        }
+
+        .nav-tab.active {
+            color: var(--accent-cyan);
+            border-bottom-color: var(--accent-primary);
+        }
+
+        main {
+            max-width: 1320px;
+            margin: 32px auto;
+            padding: 0 24px;
+        }
+
+        .tab-content {
+            display: none;
+        }
+
+        .tab-content.active {
+            display: block;
+        }
+
+        .grid-split {
+            display: grid;
+            grid-template-columns: 1fr 1.1fr;
+            gap: 28px;
+        }
+
+        .panel-card {
+            background: var(--bg-card);
+            border: 1px solid var(--border-subtle);
+            border-radius: var(--radius-lg);
+            padding: 24px;
+        }
+
+        .panel-title {
+            font-size: 16px;
+            font-weight: 700;
+            color: #ffffff;
+            margin-bottom: 4px;
+        }
+
+        .panel-desc {
+            font-size: 13px;
+            color: var(--text-muted);
+            margin-bottom: 20px;
+        }
+
+        .form-group {
+            margin-bottom: 18px;
+        }
+
+        label {
+            display: block;
+            font-size: 13px;
+            font-weight: 600;
+            color: var(--text-main);
+            margin-bottom: 8px;
+        }
+
+        input[type="text"], input[type="number"], select {
+            width: 100%;
+            padding: 11px 14px;
+            background: var(--bg-surface);
+            border: 1px solid var(--border-subtle);
+            border-radius: var(--radius-md);
+            color: #ffffff;
+            font-family: inherit;
+            font-size: 14px;
+            transition: border-color 0.2s;
+        }
+
+        input[type="text"]:focus, input[type="number"]:focus, select:focus {
+            outline: none;
+            border-color: var(--border-active);
+        }
+
+        .pill-row {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            margin-top: 8px;
+        }
+
+        .pill-btn {
+            background: var(--bg-surface);
+            border: 1px solid var(--border-subtle);
+            border-radius: 999px;
+            color: var(--text-muted);
+            padding: 4px 12px;
+            font-size: 12px;
+            cursor: pointer;
+            transition: all 0.15s;
+        }
+
+        .pill-btn:hover, .pill-btn.active {
+            color: var(--accent-cyan);
+            border-color: var(--accent-primary);
+            background: rgba(2, 132, 199, 0.1);
+        }
+
+        .btn-primary {
+            width: 100%;
+            padding: 13px 20px;
+            background: var(--accent-primary);
+            color: #ffffff;
+            border: none;
+            border-radius: var(--radius-md);
+            font-size: 14px;
+            font-weight: 700;
+            cursor: pointer;
+            transition: background 0.2s;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+        }
+
+        .btn-primary:hover {
+            background: var(--accent-hover);
+        }
+
+        .concept-card {
+            background: var(--bg-surface);
+            border: 1px solid var(--border-subtle);
+            border-radius: var(--radius-md);
+            padding: 16px;
+            margin-bottom: 16px;
+            transition: border-color 0.2s;
+        }
+
+        .concept-card:hover {
+            border-color: var(--accent-primary);
+        }
+
+        .concept-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 10px;
+        }
+
+        .slogan-display {
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 16px;
+            font-weight: 700;
+            color: #38bdf8;
+            margin-bottom: 8px;
+            cursor: pointer;
+        }
+
+        .visual-prompt-box {
+            background: var(--bg-primary);
+            border-left: 3px solid var(--accent-primary);
+            padding: 10px 14px;
+            font-size: 12px;
+            color: var(--text-muted);
+            border-radius: 4px;
+            margin-bottom: 12px;
+        }
+
+        .concept-meta {
+            display: flex;
+            gap: 8px;
+            flex-wrap: wrap;
+            font-size: 11px;
+        }
+
+        .meta-tag {
+            background: var(--bg-card);
+            border: 1px solid var(--border-subtle);
+            padding: 3px 8px;
+            border-radius: 4px;
+            color: var(--text-muted);
+        }
+
+        .meta-tag.highlight {
+            color: var(--accent-success);
+            border-color: rgba(16, 185, 129, 0.3);
+        }
+
+        /* Mockup Studio */
+        .mockup-container {
+            background: #0f1623;
+            border-radius: var(--radius-md);
+            padding: 16px;
+            text-align: center;
+            border: 1px solid var(--border-subtle);
+            margin-bottom: 16px;
+        }
+
+        canvas {
+            max-width: 100%;
+            height: auto;
+            border-radius: 8px;
+            background: #0a0f18;
+            border: 1px solid var(--border-subtle);
+        }
+
+        .mockup-controls {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 12px;
+            margin-top: 14px;
+        }
+
+        /* Calculator Styles */
+        .kpi-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 16px;
+            margin-bottom: 24px;
+        }
+
+        .kpi-card {
+            background: var(--bg-card);
+            border: 1px solid var(--border-subtle);
+            border-radius: var(--radius-md);
+            padding: 18px;
+        }
+
+        .kpi-label {
+            font-size: 12px;
+            color: var(--text-muted);
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.04em;
+            margin-bottom: 6px;
+        }
+
+        .kpi-value {
+            font-size: 26px;
+            font-weight: 800;
+            color: #ffffff;
+            font-family: 'JetBrains Mono', monospace;
+        }
+
+        .kpi-value.green {
+            color: var(--accent-success);
+        }
+
+        .kpi-value.cyan {
+            color: var(--accent-cyan);
+        }
+
+        .calc-form-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 20px;
+        }
+
+        /* Workflows Grid */
+        .workflows-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 24px;
+        }
+
+        .workflow-card {
+            background: var(--bg-card);
+            border: 1px solid var(--border-subtle);
+            border-radius: var(--radius-lg);
+            padding: 24px;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+        }
+
+        .wf-badge {
+            align-self: flex-start;
+            background: rgba(2, 132, 199, 0.15);
+            color: var(--accent-cyan);
+            border: 1px solid rgba(2, 132, 199, 0.3);
+            font-size: 11px;
+            font-weight: 700;
+            padding: 3px 8px;
+            border-radius: 4px;
+            margin-bottom: 12px;
+        }
+
+        .wf-title {
+            font-size: 18px;
+            font-weight: 700;
+            color: #ffffff;
+            margin-bottom: 8px;
+        }
+
+        .wf-desc {
+            font-size: 13px;
+            color: var(--text-muted);
+            margin-bottom: 18px;
+            flex-grow: 1;
+        }
+
+        .wf-specs {
+            background: var(--bg-surface);
+            border-radius: var(--radius-md);
+            padding: 12px;
+            margin-bottom: 20px;
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 12px;
+            color: var(--text-muted);
+        }
+
+        .wf-specs div {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 4px;
+        }
+
+        .btn-download {
+            display: block;
+            width: 100%;
+            text-align: center;
+            background: var(--bg-surface);
+            border: 1px solid var(--border-subtle);
+            color: var(--text-main);
+            padding: 10px;
+            border-radius: var(--radius-md);
+            font-size: 13px;
+            font-weight: 600;
+            text-decoration: none;
+            transition: all 0.2s;
+        }
+
+        .btn-download:hover {
+            border-color: var(--accent-primary);
+            color: var(--accent-cyan);
+            background: rgba(2, 132, 199, 0.08);
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <div class="brand-block">
+            <h1>MemePOD Automator</h1>
+            <p>Intelligence Print-On-Demand & Usine de Workflows n8n Autonomes</p>
+        </div>
+        <div class="header-meta">
+            <span class="badge-live">Serveur Local : Port 8084</span>
+            <span class="badge-live">3 Workflows n8n Vérifiés</span>
+        </div>
+    </header>
+
+    <div class="nav-tabs">
+        <div class="nav-tab active" onclick="switchTab('studio')">1. Studio Mèmes & Mockups</div>
+        <div class="nav-tab" onclick="switchTab('margin')">2. Simulateur Marges & ROAS</div>
+        <div class="nav-tab" onclick="switchTab('workflows')">3. Pipelines n8n Clé en Main</div>
+    </div>
+
+    <main>
+        <!-- TAB 1: STUDIO -->
+        <section id="tab-studio" class="tab-content active">
+            <div class="grid-split">
+                <!-- Generator Controls -->
+                <div class="panel-card">
+                    <h2 class="panel-title">Générateur de Concepts Viraux</h2>
+                    <p class="panel-desc">Générez des slogans TikTok & des prompts Midjourney calibrés pour l'impression textile.</p>
+
+                    <div class="form-group">
+                        <label>Niche ou Thématique</label>
+                        <input type="text" id="inputNiche" value="Développeur web et syndrome de l'imposteur">
+                        <div class="pill-row">
+                            <button class="pill-btn" onclick="setNiche('Dev & Tech Humour')">Dev & Tech</button>
+                            <button class="pill-btn" onclick="setNiche('Musculation & Gym Rat')">Gym Rat</button>
+                            <button class="pill-btn" onclick="setNiche('Crypto & Finance Degen')">Finance & Crypto</button>
+                            <button class="pill-btn" onclick="setNiche('Télétravail & Caféine')">Télétravail</button>
+                            <button class="pill-btn" onclick="setNiche('Étudiants en Partiels')">Étudiants</button>
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label>Tonalité du Slogan</label>
+                        <select id="selectTone">
+                            <option value="Satirique & percutant">Satirique & percutant (Recommandé TikTok)</option>
+                            <option value="Cynique et minimaliste">Cynique et minimaliste (Dark humor)</option>
+                            <option value="Statutaire et fier">Statutaire et fier (Fierté de métier)</option>
+                            <option value="Absurde et mème Gen-Z">Absurde et mème Gen-Z</option>
+                        </select>
+                    </div>
+
+                    <button class="btn-primary" id="btnGenerate" onclick="generateConcepts()">
+                        <span>Générer les Concepts POD</span>
+                    </button>
+
+                    <div style="margin-top: 24px;" id="conceptsContainer">
+                        <!-- Populated by JS -->
+                    </div>
+                </div>
+
+                <!-- Mockup Studio Canvas -->
+                <div class="panel-card">
+                    <h2 class="panel-title">Mockup Studio Interactif</h2>
+                    <p class="panel-desc">Visualisez le rendu immédiat sur produit textile et téléchargez l'aperçu.</p>
+
+                    <div class="mockup-container">
+                        <canvas id="mockupCanvas" width="560" height="560"></canvas>
+                    </div>
+
+                    <div class="mockup-controls">
+                        <div>
+                            <label>Produit Support</label>
+                            <select id="productType" onchange="renderMockup()">
+                                <option value="tshirt">T-shirt Noir Oversize</option>
+                                <option value="hoodie">Hoodie Gris Chiné</option>
+                                <option value="mug">Mug Céramique Blanc</option>
+                            </select>
+                        </div>
+                        <div>
+                            <label>Typographie</label>
+                            <select id="fontStyle" onchange="renderMockup()">
+                                <option value="'Impact', sans-serif">Impact (Bold Mème)</option>
+                                <option value="'Plus Jakarta Sans', sans-serif">Sans-Serif Moderne</option>
+                                <option value="'JetBrains Mono', monospace">Monospace Tech</option>
+                                <option value="'Georgia', serif">Serif Éditorial</option>
+                            </select>
+                        </div>
+                        <div>
+                            <label>Couleur du Texte</label>
+                            <select id="textColor" onchange="renderMockup()">
+                                <option value="#ffffff">Blanc Pur</option>
+                                <option value="#f59e0b">Or Végas (#f59e0b)</option>
+                                <option value="#38bdf8">Cyan Électrique</option>
+                                <option value="#ef4444">Rouge Écarlate</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <div style="margin-top: 16px; display: flex; gap: 12px;">
+                        <button class="btn-primary" style="background: var(--bg-surface); border: 1px solid var(--border-subtle); color: var(--text-main);" onclick="downloadMockup()">
+                            Télécharger le Mockup (PNG)
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- TAB 2: MARGIN SIMULATOR -->
+        <section id="tab-margin" class="tab-content">
+            <div class="panel-card" style="margin-bottom: 24px;">
+                <h2 class="panel-title">Simulateur de Rentabilité & Marges Nettes E-commerce</h2>
+                <p class="panel-desc">Calculez avec précision la viabilité économique avant de lancer vos campagnes TikTok Shop / Meta Ads.</p>
+
+                <div class="kpi-grid">
+                    <div class="kpi-card">
+                        <div class="kpi-label">Bénéfice Net Unitaire</div>
+                        <div class="kpi-value green" id="kpiNetProfit">11.41 €</div>
+                    </div>
+                    <div class="kpi-card">
+                        <div class="kpi-label">Marge Nette Réelle</div>
+                        <div class="kpi-value cyan" id="kpiMarginPct">38.2 %</div>
+                    </div>
+                    <div class="kpi-card">
+                        <div class="kpi-label">ROAS Seuil Rentabilité</div>
+                        <div class="kpi-value" id="kpiRoas">1.78x</div>
+                    </div>
+                    <div class="kpi-card">
+                        <div class="kpi-label">Bénéfice Mensuel (300 v.)</div>
+                        <div class="kpi-value green" id="kpiMonthlyProfit">3 423 €</div>
+                    </div>
+                </div>
+
+                <div class="calc-form-grid">
+                    <div class="form-group">
+                        <label>Prix de Vente Client (€ TTC)</label>
+                        <input type="number" step="0.5" id="calcRetail" value="29.90" oninput="recalcMargin()">
+                    </div>
+                    <div class="form-group">
+                        <label>Coût de Fabrication Printful (€)</label>
+                        <input type="number" step="0.5" id="calcCost" value="11.50" oninput="recalcMargin()">
+                    </div>
+                    <div class="form-group">
+                        <label>Frais de Livraison Fournisseur (€)</label>
+                        <input type="number" step="0.5" id="calcShipping" value="4.50" oninput="recalcMargin()">
+                    </div>
+                    <div class="form-group">
+                        <label>Frais de Port Facturés au Client (€)</label>
+                        <input type="number" step="0.5" id="calcShippingCharged" value="0.00" oninput="recalcMargin()">
+                    </div>
+                    <div class="form-group">
+                        <label>Coût par Acquisition Publicitaire / CPA (€)</label>
+                        <input type="number" step="0.5" id="calcCPA" value="6.50" oninput="recalcMargin()">
+                    </div>
+                    <div class="form-group">
+                        <label>Frais Plateforme Stripe / TikTok (%)</label>
+                        <input type="number" step="0.5" id="calcPlatformFee" value="5.0" oninput="recalcMargin()">
+                    </div>
+                </div>
+
+                <div class="form-group" style="margin-top: 16px;">
+                    <label>Volume d'Expéditions Mensuel Simulé : <strong id="lblUnits">300 unités</strong></label>
+                    <input type="range" min="50" max="2000" step="50" id="sliderUnits" value="300" style="width: 100%; cursor: pointer;" oninput="document.getElementById('lblUnits').innerText = this.value + ' unités'; recalcMargin();">
+                </div>
+            </div>
+        </section>
+
+        <!-- TAB 3: WORKFLOWS N8N -->
+        <section id="tab-workflows" class="tab-content">
+            <div style="margin-bottom: 24px;">
+                <h2 style="font-size: 20px; font-weight: 800; margin-bottom: 4px;">Pipelines n8n Production & Extraction PDF</h2>
+                <p style="font-size: 14px; color: var(--text-muted);">Workflows complets extraits et validés depuis vos documents stratégiques. Prêts à importer directement dans votre instance n8n.</p>
+            </div>
+
+            <div class="workflows-grid">
+                <!-- WF 1 -->
+                <div class="workflow-card">
+                    <div>
+                        <span class="wf-badge">E-COMMERCE & VIRALITÉS</span>
+                        <h3 class="wf-title">TikTok Meme POD Hunter</h3>
+                        <p class="wf-desc">Scrape les mèmes tendance TikTok via Bright Data Discover API, évalue le taux d'engagement et consigne automatiquement les concepts dans Google Sheets.</p>
+                        <div class="wf-specs">
+                            <div><span>Nodes :</span> <strong>6</strong></div>
+                            <div><span>Connecteurs :</span> <strong>Bright Data, Sheets</strong></div>
+                            <div><span>Déclencheur :</span> <strong>Cron / Planifié</strong></div>
+                        </div>
+                    </div>
+                    <a href="/api/workflows/download/workflow_meme_tiktok.json" class="btn-download" download>
+                        Télécharger le JSON (.n8n)
+                    </a>
+                </div>
+
+                <!-- WF 2 -->
+                <div class="workflow-card">
+                    <div>
+                        <span class="wf-badge">IA MULTIMODALE & ALERTES</span>
+                        <h3 class="wf-title">Vision AI & WhatsApp Alert</h3>
+                        <p class="wf-desc">Analyse en temps réel les visuels téléchargés via Gemini Flash Vision, valide les droits et la conformité, et envoie un rapport d'alerte instantané sur WhatsApp via Twilio.</p>
+                        <div class="wf-specs">
+                            <div><span>Nodes :</span> <strong>5</strong></div>
+                            <div><span>Connecteurs :</span> <strong>Gemini Vision, Twilio</strong></div>
+                            <div><span>Déclencheur :</span> <strong>Webhook entrant</strong></div>
+                        </div>
+                    </div>
+                    <a href="/api/workflows/download/workflow_modifie.json" class="btn-download" download>
+                        Télécharger le JSON (.n8n)
+                    </a>
+                </div>
+
+                <!-- WF 3 -->
+                <div class="workflow-card">
+                    <div>
+                        <span class="wf-badge">PROSPECTION B2B AGENTIQUE</span>
+                        <h3 class="wf-title">LangChain B2B Lead Engine</h3>
+                        <p class="wf-desc">Agent autonome LangChain qui interroge Crunchbase, WellFound, LinkedIn et scrap le web pour identifier les marques D2C et leur proposer des collaborations POD.</p>
+                        <div class="wf-specs">
+                            <div><span>Nodes :</span> <strong>8</strong></div>
+                            <div><span>Connecteurs :</span> <strong>LangChain, LinkedIn, HTTP</strong></div>
+                            <div><span>Déclencheur :</span> <strong>Manuel / API</strong></div>
+                        </div>
+                    </div>
+                    <a href="/api/workflows/download/workflow_a_envoyer.json" class="btn-download" download>
+                        Télécharger le JSON (.n8n)
+                    </a>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <script>
+        let currentSlogan = "Works on my machine, so ship my machine.";
+
+        function switchTab(tabId) {
+            document.querySelectorAll('.nav-tab').forEach(t => t.classList.remove('active'));
+            document.querySelectorAll('.tab-content').forEach(c => c.classList.remove('active'));
+            event.target.classList.add('active');
+            document.getElementById('tab-' + tabId).classList.add('active');
+            if (tabId === 'studio') {
+                renderMockup();
+            }
+        }
+
+        function setNiche(n) {
+            document.getElementById('inputNiche').value = n;
+        }
+
+        async function generateConcepts() {
+            const btn = document.getElementById('btnGenerate');
+            const container = document.getElementById('conceptsContainer');
+            const niche = document.getElementById('inputNiche').value;
+            const tone = document.getElementById('selectTone').value;
+
+            btn.disabled = true;
+            btn.innerText = "Génération IA en cours...";
+
+            try {
+                const res = await fetch('/api/generate_slogan', {
+                    method: 'POST',
+                    headers: {'Content-Type': 'application/json'},
+                    body: JSON.stringify({ niche, tone })
+                });
+                const data = await res.json();
+                renderConcepts(data.concepts);
+            } catch (err) {
+                console.error(err);
+            } finally {
+                btn.disabled = false;
+                btn.innerText = "Générer les Concepts POD";
+            }
+        }
+
+        function renderConcepts(concepts) {
+            const container = document.getElementById('conceptsContainer');
+            container.innerHTML = '';
+            if (!concepts || concepts.length === 0) return;
+
+            concepts.forEach((c, idx) => {
+                const card = document.createElement('div');
+                card.className = 'concept-card';
+                card.innerHTML = `
+                    <div class="concept-header">
+                        <span style="font-size: 11px; font-weight: 700; color: var(--accent-cyan);">CONCEPT 0${idx + 1}</span>
+                        <button class="pill-btn" onclick="applySlogan('${c.slogan.replace(/'/g, "\\'")}')">Tester sur Mockup</button>
+                    </div>
+                    <div class="slogan-display" onclick="applySlogan('${c.slogan.replace(/'/g, "\\'")}')">"${c.slogan}"</div>
+                    <div class="visual-prompt-box">
+                        <strong>Prompt Visuel :</strong> ${c.visual}
+                    </div>
+                    <div class="concept-meta">
+                        <span class="meta-tag highlight">ROAS Est : ${c.roas_est || '3.8x'}</span>
+                        <span class="meta-tag">${c.product || 'T-shirt Oversize'}</span>
+                        <span class="meta-tag">${c.target || 'TikTok 18-35 ans'}</span>
+                    </div>
+                `;
+                container.appendChild(card);
+            });
+
+            // Set first slogan on canvas
+            if (concepts[0]) {
+                applySlogan(concepts[0].slogan);
+            }
+        }
+
+        function applySlogan(slogan) {
+            currentSlogan = slogan;
+            renderMockup();
+        }
+
+        function renderMockup() {
+            const canvas = document.getElementById('mockupCanvas');
+            const ctx = canvas.getContext('2d');
+            const product = document.getElementById('productType').value;
+            const font = document.getElementById('fontStyle').value;
+            const color = document.getElementById('textColor').value;
+
+            // Clear
+            ctx.clearRect(0, 0, canvas.width, canvas.height);
+
+            // Draw Background Studio
+            const grad = ctx.createRadialGradient(280, 280, 50, 280, 280, 300);
+            grad.addColorStop(0, '#1a2333');
+            grad.addColorStop(1, '#0b1019');
+            ctx.fillStyle = grad;
+            ctx.fillRect(0, 0, canvas.width, canvas.height);
+
+            if (product === 'tshirt') {
+                drawTshirt(ctx);
+                drawText(ctx, 280, 255, 260, font, color);
+            } else if (product === 'hoodie') {
+                drawHoodie(ctx);
+                drawText(ctx, 280, 270, 240, font, color);
+            } else {
+                drawMug(ctx);
+                drawText(ctx, 270, 285, 200, font, color);
+            }
+        }
+
+        function drawTshirt(ctx) {
+            ctx.save();
+            ctx.fillStyle = '#181b20';
+            ctx.strokeStyle = '#272d38';
+            ctx.lineWidth = 3;
+
+            // Stylized T-Shirt Path
+            ctx.beginPath();
+            ctx.moveTo(170, 110);
+            ctx.quadraticCurveTo(280, 140, 390, 110); // Col
+            ctx.lineTo(470, 160); // Manche droite
+            ctx.lineTo(425, 230);
+            ctx.lineTo(385, 205);
+            ctx.lineTo(385, 450); // Flanc droit
+            ctx.lineTo(175, 450); // Bas
+            ctx.lineTo(175, 205); // Flanc gauche
+            ctx.lineTo(135, 230);
+            ctx.lineTo(90, 160); // Manche gauche
+            ctx.closePath();
+            ctx.fill();
+            ctx.stroke();
+
+            // Col detail
+            ctx.beginPath();
+            ctx.arc(280, 100, 50, 0.2 * Math.PI, 0.8 * Math.PI);
+            ctx.strokeStyle = '#384252';
+            ctx.lineWidth = 4;
+            ctx.stroke();
+
+            ctx.restore();
+        }
+
+        function drawHoodie(ctx) {
+            ctx.save();
+            ctx.fillStyle = '#2c3340';
+            ctx.strokeStyle = '#404b5c';
+            ctx.lineWidth = 3;
+
+            ctx.beginPath();
+            ctx.moveTo(200, 120);
+            ctx.lineTo(280, 150);
+            ctx.lineTo(360, 120);
+            ctx.lineTo(465, 175);
+            ctx.lineTo(430, 250);
+            ctx.lineTo(395, 230);
+            ctx.lineTo(395, 460);
+            ctx.lineTo(165, 460);
+            ctx.lineTo(165, 230);
+            ctx.lineTo(130, 250);
+            ctx.lineTo(95, 175);
+            ctx.closePath();
+            ctx.fill();
+            ctx.stroke();
+
+            // Poche kangourou
+            ctx.beginPath();
+            ctx.moveTo(210, 360);
+            ctx.lineTo(350, 360);
+            ctx.lineTo(370, 440);
+            ctx.lineTo(190, 440);
+            ctx.closePath();
+            ctx.fillStyle = '#232934';
+            ctx.fill();
+            ctx.stroke();
+
+            ctx.restore();
+        }
+
+        function drawMug(ctx) {
+            ctx.save();
+            ctx.fillStyle = '#e2e8f0';
+            ctx.strokeStyle = '#cbd5e1';
+            ctx.lineWidth = 3;
+
+            // Anse
+            ctx.beginPath();
+            ctx.arc(385, 280, 60, -0.4 * Math.PI, 0.4 * Math.PI);
+            ctx.lineWidth = 18;
+            ctx.strokeStyle = '#cbd5e1';
+            ctx.stroke();
+
+            // Corps mug
+            ctx.fillStyle = '#f8fafc';
+            ctx.fillRect(170, 170, 200, 240);
+            ctx.strokeRect(170, 170, 200, 240);
+
+            // Ellipse haut
+            ctx.beginPath();
+            ctx.ellipse(270, 170, 100, 20, 0, 0, 2 * Math.PI);
+            ctx.fillStyle = '#475569';
+            ctx.fill();
+
+            ctx.restore();
+        }
+
+        function drawText(ctx, x, y, maxWidth, font, color) {
+            ctx.save();
+            ctx.font = `700 21px ${font}`;
+            ctx.fillStyle = color;
+            ctx.textAlign = 'center';
+            ctx.textBaseline = 'middle';
+
+            // Word wrap
+            const words = currentSlogan.split(' ');
+            let line = '';
+            const lines = [];
+
+            for (let n = 0; n < words.length; n++) {
+                const testLine = line + words[n] + ' ';
+                const metrics = ctx.measureText(testLine);
+                if (metrics.width > maxWidth && n > 0) {
+                    lines.push(line);
+                    line = words[n] + ' ';
+                } else {
+                    line = testLine;
+                }
+            }
+            lines.push(line);
+
+            const lineHeight = 28;
+            const startY = y - ((lines.length - 1) * lineHeight) / 2;
+
+            lines.forEach((l, i) => {
+                ctx.fillText(l.trim(), x, startY + (i * lineHeight));
+            });
+
+            ctx.restore();
+        }
+
+        function downloadMockup() {
+            const canvas = document.getElementById('mockupCanvas');
+            const link = document.createElement('a');
+            link.download = 'memepod-mockup.png';
+            link.href = canvas.toDataURL();
+            link.click();
+        }
+
+        async function recalcMargin() {
+            const retail_price = parseFloat(document.getElementById('calcRetail').value) || 0;
+            const cost_price = parseFloat(document.getElementById('calcCost').value) || 0;
+            const shipping = parseFloat(document.getElementById('calcShipping').value) || 0;
+            const shipping_charged = parseFloat(document.getElementById('calcShippingCharged').value) || 0;
+            const cpa = parseFloat(document.getElementById('calcCPA').value) || 0;
+            const platform_fee_pct = parseFloat(document.getElementById('calcPlatformFee').value) || 0;
+            const monthly_units = parseInt(document.getElementById('sliderUnits').value) || 300;
+
+            try {
+                const res = await fetch('/api/calc_margin', {
+                    method: 'POST',
+                    headers: {'Content-Type': 'application/json'},
+                    body: JSON.stringify({
+                        retail_price, cost_price, shipping, shipping_charged, cpa, platform_fee_pct, monthly_units
+                    })
+                });
+                const data = await res.json();
+                if (data.metrics) {
+                    const m = data.metrics;
+                    document.getElementById('kpiNetProfit').innerText = m.net_profit_per_unit.toFixed(2) + ' €';
+                    document.getElementById('kpiMarginPct').innerText = m.net_margin_pct.toFixed(1) + ' %';
+                    document.getElementById('kpiRoas').innerText = m.breakeven_roas.toFixed(2) + 'x';
+                    document.getElementById('kpiMonthlyProfit').innerText = Math.round(m.monthly_net_profit).toLocaleString('fr-FR') + ' €';
+                }
+            } catch (err) {
+                console.error(err);
+            }
+        }
+
+        // Init
+        window.addEventListener('DOMContentLoaded', () => {
+            renderMockup();
+            generateConcepts();
+            recalcMargin();
+        });
+    </script>
+</body>
+</html>

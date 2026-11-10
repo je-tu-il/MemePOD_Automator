@@ -1,0 +1,545 @@
+{
+  "nodes": [
+    {
+      "type": "n8n-nodes-base.note",
+      "typeVersion": 1,
+      "position": [
+        240,
+        -160
+      ],
+      "id": "notice-importante-share",
+      "name": "Notice Importante (À Lire)"
+    },
+    {
+      "parameters": {
+        "rule": {
+          "interval": [
+            {
+              "triggerAtHour": 7
+            }
+          ]
+        }
+      },
+      "type": "n8n-nodes-base.scheduleTrigger",
+      "typeVersion": 1.2,
+      "position": [
+        0,
+        0
+      ],
+      "id": "14c9964c-f1cc-4e2c-a7ef-05f70150343d",
+      "name": "Schedule Trigger"
+    },
+    {
+      "parameters": {
+        "url": "https://api.openweathermap.org/data/2.5/weather?q=PARIS,fr&units=metric&appid=VOTRE_CLE_API_OPENWEATHERMAP",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        416,
+        0
+      ],
+      "id": "cde8197b-9a64-456f-a8d0-c2669c7110c8",
+      "name": "HTTP Request"
+    },
+    {
+      "parameters": {
+        "jsCode": "// Récupère les sorties des nœuds précédents\nconst clothingMsg = $node[\"Code\"].json.clothing; // Vient de notre logique météo\nconst schoolSheet = $node[\"Google Sheets\"].json.data; // Vient de la feuille de calcul\nconst day = new Date().toLocaleDateString('fr-FR', { weekday: 'long' });\n\nconst sheetNote = schoolSheet.Contenu_du_Sac_Note || \"Aucune note spéciale pour le sac aujourd'hui.\";\n\nconst finalMessage = `\n**🚨 ALERTE CHARGE MENTALE DU ${day.toUpperCase()} 🚨**\n\n1. **Mission Vêtements :** Réveille et habille les enfants.\n \t ${clothingMsg}\n\n2. **Mission Sac d'École :** Vérifie le sac.\n \t Note du jour : ${sheetNote}\n \t \n3. **Réponses Rapides :**\n \t - Où sont les t-shirts ? Armoire, porte droite.\n \t - Où sont les pulls ? Commode, premier tiroir.\n \t - Où sont les cahiers ? Armoire du salon.\n\nBonne journée !\n`;\n\nreturn [{ json: { finalMessage: finalMessage } }];"
+      },
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        1216,
+        0
+      ],
+      "id": "8ecc553a-e2c4-4c29-be6e-6f5c9e50efec",
+      "name": "Info des msg"
+    },
+    {
+      "parameters": {
+        "jsCode": "/// Récupère les données du nœud Météo (HTTP Request)\nconst weatherData = $json.main;\nconst temp = weatherData.temp;\nlet clothingTip = \"\";\nlet clothingMessage = \"\";\n\nif (temp < 10) {\n\tclothingTip = \"Froid 🥶 : Gros pull, manteau chaud, écharpe et bonnet.\";\n} else if (temp >= 10 && temp < 18) {\n\tclothingTip = \"Frais 🍂 : Pull léger/gilet, T-shirt à manches longues, veste.\";\n} else {\n\tclothingTip = \"Doux/Chaud 😎 : T-shirt, un pull dans le sac au cas où.\";\n}\n\nclothingMessage = `Météo : ${temp}°C. Conseil habillement : ${clothingTip}`;\n\n// Ajoute le message au flux de données pour les nœuds suivants\nreturn [{ json: { clothing: clothingMessage } }];"
+      },
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        624,
+        0
+      ],
+      "id": "2d2fcf29-1767-4d15-9c89-9c0f54a5ba0c",
+      "name": "Choix vêtements"
+    },
+    {
+      "parameters": {
+        "from": "VOTRE_NUMERO_TWILIO",
+        "to": "DESTINATAIRE_1",
+        "message": "test (MESSAGE: Remplacer le message et les numéros)",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.twilio",
+      "typeVersion": 1,
+      "position": [
+        1424,
+        0
+      ],
+      "id": "5363a117-eda4-4afd-a071-f0eb7e48b0bc",
+      "name": "Send an SMS/MMS/WhatsApp message",
+      "credentials": {
+        "twilioApi": {
+          "id": "nhj85TOc40uvJHhF",
+          "name": "Twilio account (À reconnecter)"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "resource": "image",
+        "operation": "analyze",
+        "modelId": {
+          "__rl": true,
+          "value": "VOTRE_ID_MODELE",
+          "mode": "id"
+        },
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.googleGemini",
+      "typeVersion": 1,
+      "position": [
+        400,
+        176
+      ],
+      "id": "12b5bd36-feac-4eac-8ae8-de269e7a23c1",
+      "name": "Analyze an image",
+      "credentials": {
+        "googlePalmApi": {
+          "id": "lRcpwqzTuwkyOzz7",
+          "name": "Google Gemini(PaLM) Api account (À reconnecter)"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict",
+            "version": 2
+          },
+          "conditions": [
+            {
+              "id": "a96a0ec0-5ccf-4670-a77b-3886f24ecb6d",
+              "leftValue": "",
+              "rightValue": "",
+              "operator": {
+                "type": "string",
+                "operation": "equals",
+                "name": "filter.operator.equals"
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.2,
+      "position": [
+        608,
+        176
+      ],
+      "id": "2cc127f6-e4f4-4154-8813-3bc5355dfe18",
+      "name": "If"
+    },
+    {
+      "parameters": {
+        "from": "VOTRE_NUMERO_TWILIO",
+        "to": "DESTINATAIRE_2",
+        "message": "d (MESSAGE: Remplacer le message et les numéros)",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.twilio",
+      "typeVersion": 1,
+      "position": [
+        912,
+        160
+      ],
+      "id": "c2114db1-de48-48b0-a835-37490190afee",
+      "name": "Send an SMS/MMS/WhatsApp message1",
+      "credentials": {
+        "twilioApi": {
+          "id": "nhj85TOc40uvJHhF",
+          "name": "Twilio account (À reconnecter)"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "from": "VOTRE_NUMERO_TWILIO",
+        "to": "DESTINATAIRE_3",
+        "message": "très bien (MESSAGE: Remplacer le message et les numéros)",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.twilio",
+      "typeVersion": 1,
+      "position": [
+        880,
+        320
+      ],
+      "id": "8a5eac83-b30e-4798-a598-bc54f0cc75d3",
+      "name": "Send an SMS/MMS/WhatsApp message2",
+      "credentials": {
+        "twilioApi": {
+          "id": "nhj85TOc40uvJHhF",
+          "name": "Twilio account (À reconnecter)"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "fileSelector": "NOM_FICHIER_A_LIRE",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.readWriteFile",
+      "typeVersion": 1,
+      "position": [
+        160,
+        160
+      ],
+      "id": "47840ac2-febc-4ba3-824a-c5c366c294d1",
+      "name": "Read/Write Files from Disk"
+    },
+    {
+      "parameters": {
+        "documentId": {
+          "__rl": true,
+          "mode": "id",
+          "value": "VOTRE_ID_DOCUMENT_SHEET1"
+        },
+        "sheetName": {
+          "__rl": true,
+          "mode": "name",
+          "value": "NOM_DE_LA_FEUILLE_1"
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.7,
+      "position": [
+        832,
+        0
+      ],
+      "id": "5e74efc8-8acc-4311-8970-aeefce24ff0c",
+      "name": "Get row(s) in sheet",
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "oLcTwerefl0K7pG1",
+          "name": "Google Sheets account (À reconnecter)"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "updates": [
+          "com.twilio.messaging.inbound-message.received"
+        ]
+      },
+      "type": "n8n-nodes-base.twilioTrigger",
+      "typeVersion": 1,
+      "position": [
+        48,
+        560
+      ],
+      "id": "ad42e250-7ae1-4d9d-a45d-df7062d02b3b",
+      "name": "Twilio Trigger",
+      "webhookId": "URL_WEBHOOK_ICI_SERA_SUPPRIMÉE_A_L_IMPORTATION",
+      "credentials": {
+        "twilioApi": {
+          "id": "nhj85TOc40uvJHhF",
+          "name": "Twilio account (À reconnecter)"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "documentId": {
+          "__rl": true,
+          "value": "VOTRE_ID_DOCUMENT_SHEET2",
+          "mode": "id"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": "NOM_DE_LA_FEUILLE_2",
+          "mode": "name"
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.7,
+      "position": [
+        256,
+        560
+      ],
+      "id": "14d99646-dece-4708-a5b2-61f90e93a286",
+      "name": "Get row(s) in sheet1",
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "oLcTwerefl0K7pG1",
+          "name": "Google Sheets account (À reconnecter)"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict",
+            "version": 2
+          },
+          "conditions": [
+            {
+              "id": "955a3da1-587e-4eda-8ba3-b4868f3b0544",
+              "leftValue": "",
+              "rightValue": "",
+              "operator": {
+                "type": "string",
+                "operation": "equals",
+                "name": "filter.operator.equals"
+              }
+            },
+            {
+              "id": "30b89f95-b2a1-4483-87cd-dc0bf7129c16",
+              "leftValue": "",
+              "rightValue": "",
+              "operator": {
+                "type": "string",
+                "operation": "equals",
+                "name": "filter.operator.equals"
+              }
+            },
+            {
+              "id": "7c6d1413-cfce-4f0b-807c-d70292e6072e",
+              "leftValue": "",
+              "rightValue": "",
+              "operator": {
+                "type": "string",
+                "operation": "equals",
+                "name": "filter.operator.equals"
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.2,
+      "position": [
+        464,
+        560
+      ],
+      "id": "269954f4-f17c-4b0a-a436-8decd27dddf1",
+      "name": "If1"
+    },
+    {
+      "parameters": {
+        "from": "VOTRE_NUMERO_TWILIO",
+        "to": "DESTINATAIRE_4",
+        "message": "ezffe (MESSAGE: Remplacer le message et les numéros)",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.twilio",
+      "typeVersion": 1,
+      "position": [
+        672,
+        464
+      ],
+      "id": "565050c4-531a-4c76-b366-06670e199273",
+      "name": "Send an SMS/MMS/WhatsApp message3",
+      "credentials": {
+        "twilioApi": {
+          "id": "nhj85TOc40uvJHhF",
+          "name": "Twilio account (À reconnecter)"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "from": "VOTRE_NUMERO_TWILIO",
+        "to": "DESTINATAIRE_5",
+        "message": "dzdz (MESSAGE: Remplacer le message et les numéros)",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.twilio",
+      "typeVersion": 1,
+      "position": [
+        672,
+        656
+      ],
+      "id": "28bbee0d-aeac-47fc-8e3e-9ef9212cf2b7",
+      "name": "Send an SMS/MMS/WhatsApp message4",
+      "credentials": {
+        "twilioApi": {
+          "id": "nhj85TOc40uvJHhF",
+          "name": "Twilio account (À reconnecter)"
+        }
+      }
+    }
+  ],
+  "pinData": {},
+  "connections": {
+    "Schedule Trigger": {
+      "main": [
+        [
+          {
+            "node": "HTTP Request",
+            "type": "main",
+            "index": 0
+          },
+          {
+            "node": "Read/Write Files from Disk",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "HTTP Request": {
+      "main": [
+        [
+          {
+            "node": "Choix vêtements",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Choix vêtements": {
+      "main": [
+        [
+          {
+            "node": "Get row(s) in sheet",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Info des msg": {
+      "main": [
+        [
+          {
+            "node": "Send an SMS/MMS/WhatsApp message",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Analyze an image": {
+      "main": [
+        [
+          {
+            "node": "If",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "If": {
+      "main": [
+        [
+          {
+            "node": "Send an SMS/MMS/WhatsApp message1",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Send an SMS/MMS/WhatsApp message2",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Read/Write Files from Disk": {
+      "main": [
+        [
+          {
+            "node": "Analyze an image",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Get row(s) in sheet": {
+      "main": [
+        [
+          {
+            "node": "Info des msg",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Twilio Trigger": {
+      "main": [
+        [
+          {
+            "node": "Get row(s) in sheet1",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Get row(s) in sheet1": {
+      "main": [
+        [
+          {
+            "node": "If1",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "If1": {
+      "main": [
+        [
+          {
+            "node": "Send an SMS/MMS/WhatsApp message3",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Send an SMS/MMS/WhatsApp message4",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1"
+  },
+  "versionId": "13006a08-8e94-46fb-815c-ed0e20e0e7c3",
+  "meta": {
+    "templateCredsSetupCompleted": false,
+    "instanceId": "ce8d82caf040e42e430f01d687dbc729ddc167c926896fa2e965712dd0ba26e1"
+  },
+  "id": "d3ASv9QRb7FQWBFo",
+  "tags": []
+}

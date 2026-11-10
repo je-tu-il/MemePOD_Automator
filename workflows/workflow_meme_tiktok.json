@@ -1,0 +1,802 @@
+{
+  "name": "TikTok Post Scraper via Keywords | Bright Data + Sheets Integration",
+  "nodes": [
+    {
+      "parameters": {
+        "operation": "appendOrUpdate",
+        "documentId": {
+          "__rl": true,
+          "mode": "list",
+          "value": "YOUR_GOOGLE_SHEET_ID",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/YOUR_GOOGLE_SHEET_ID/edit?usp=drivesdk",
+          "cachedResultName": "Tiktok by keyword data Scraping "
+        },
+        "sheetName": {
+          "__rl": true,
+          "mode": "list",
+          "value": 1067534155,
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/YOUR_GOOGLE_SHEET_ID/edit#gid=1067534155",
+          "cachedResultName": "Tiktok by keyword"
+        },
+        "columns": {
+          "value": {
+            "url": "={{ $json.url }}",
+            "input": "={{ $json.input }}",
+            "music": "={{ $json.music }}",
+            "ratio": "={{ $json.ratio }}",
+            "width": "={{ $json.width }}",
+            "region": "={{ $json.region }}",
+            "cdn_url": "={{ $json.cdn_url }}",
+            "post_id": "={{ $json.post_id }}",
+            "secu_id": "={{ $json.secu_id }}",
+            "hashtags": "={{ $json.hashtags }}",
+            "post_type": "={{ $json.post_type }}",
+            "shortcode": "={{ $json.shortcode }}",
+            "timestamp": "={{ $json.timestamp }}",
+            "video_url": "={{ $json.video_url }}",
+            "account_id": "={{ $json.account_id }}",
+            "digg_count": "={{ $json.digg_count }}",
+            "play_count": "={{ $json.play_count }}",
+            "profile_id": "={{ $json.profile_id }}",
+            "create_time": "={{ $json.create_time }}",
+            "description": "={{ $json.description }}",
+            "is_verified": "={{ $json.is_verified }}",
+            "profile_url": "={{ $json.profile_url }}",
+            "share_count": "={{ $json.share_count }}",
+            "offical_item": "={{ $json.offical_item }}",
+            "collect_count": "={{ $json.collect_count }}",
+            "comment_count": "={{ $json.comment_count }}",
+            "original_item": "={{ $json.original_item }}",
+            "preview_image": "={{ $json.preview_image }}",
+            "original_sound": "={{ $json.original_sound }}",
+            "profile_avatar": "={{ $json.profile_avatar }}",
+            "tt_chain_token": "={{ $json.tt_chain_token }}",
+            "video_duration": "={{ $json.video_duration }}",
+            "discovery_input": "={{ $json.discovery_input }}",
+            "profile_username": "={{ $json.profile_username }}",
+            "profile_biography": "={{ $json.profile_biography }}",
+            "profile_followers": "={{ $json.profile_followers }}"
+          },
+          "schema": [
+            {
+              "id": "url",
+              "type": "string",
+              "display": true,
+              "removed": false,
+              "required": false,
+              "displayName": "url",
+              "defaultMatch": false,
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "post_id",
+              "type": "string",
+              "display": true,
+              "removed": false,
+              "required": false,
+              "displayName": "post_id",
+              "defaultMatch": false,
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "description",
+              "type": "string",
+              "display": true,
+              "removed": false,
+              "required": false,
+              "displayName": "description",
+              "defaultMatch": false,
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "create_time",
+              "type": "string",
+              "display": true,
+              "removed": false,
+              "required": false,
+              "displayName": "create_time",
+              "defaultMatch": false,
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "digg_count",
+              "type": "string",
+              "display": true,
+              "removed": false,
+              "required": false,
+              "displayName": "digg_count",
+              "defaultMatch": false,
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "share_count",
+              "type": "string",
+              "display": true,
+              "removed": false,
+              "required": false,
+              "displayName": "share_count",
+              "defaultMatch": false,
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "collect_count",
+              "type": "string",
+              "display": true,
+              "removed": false,
+              "required": false,
+              "displayName": "collect_count",
+              "defaultMatch": false,
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "comment_count",
+              "type": "string",
+              "display": true,
+              "removed": false,
+              "required": false,
+              "displayName": "comment_count",
+              "defaultMatch": false,
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "play_count",
+              "type": "string",
+              "display": true,
+              "removed": false,
+              "required": false,
+              "displayName": "play_count",
+              "defaultMatch": false,
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "video_duration",
+              "type": "string",
+              "display": true,
+              "removed": false,
+              "required": false,
+              "displayName": "video_duration",
+              "defaultMatch": false,
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "hashtags",
+              "type": "string",
+              "display": true,
+              "removed": false,
+              "required": false,
+              "displayName": "hashtags",
+              "defaultMatch": false,
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "original_sound",
+              "type": "string",
+              "display": true,
+              "removed": false,
+              "required": false,
+              "displayName": "original_sound",
+              "defaultMatch": false,
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "profile_id",
+              "type": "string",
+              "display": true,
+              "removed": false,
+              "required": false,
+              "displayName": "profile_id",
+              "defaultMatch": false,
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "profile_username",
+              "type": "string",
+              "display": true,
+              "removed": false,
+              "required": false,
+              "displayName": "profile_username",
+              "defaultMatch": false,
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "profile_url",
+              "type": "string",
+              "display": true,
+              "removed": false,
+              "required": false,
+              "displayName": "profile_url",
+              "defaultMatch": false,
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "profile_avatar",
+              "type": "string",
+              "display": true,
+              "removed": false,
+              "required": false,
+              "displayName": "profile_avatar",
+              "defaultMatch": false,
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "profile_biography",
+              "type": "string",
+              "display": true,
+              "removed": false,
+              "required": false,
+              "displayName": "profile_biography",
+              "defaultMatch": false,
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "preview_image",
+              "type": "string",
+              "display": true,
+              "removed": false,
+              "required": false,
+              "displayName": "preview_image",
+              "defaultMatch": false,
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "post_type",
+              "type": "string",
+              "display": true,
+              "removed": false,
+              "required": false,
+              "displayName": "post_type",
+              "defaultMatch": false,
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "discovery_input",
+              "type": "string",
+              "display": true,
+              "removed": false,
+              "required": false,
+              "displayName": "discovery_input",
+              "defaultMatch": false,
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "offical_item",
+              "type": "string",
+              "display": true,
+              "removed": false,
+              "required": false,
+              "displayName": "offical_item",
+              "defaultMatch": false,
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "secu_id",
+              "type": "string",
+              "display": true,
+              "removed": false,
+              "required": false,
+              "displayName": "secu_id",
+              "defaultMatch": false,
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "original_item",
+              "type": "string",
+              "display": true,
+              "removed": false,
+              "required": false,
+              "displayName": "original_item",
+              "defaultMatch": false,
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "shortcode",
+              "type": "string",
+              "display": true,
+              "removed": false,
+              "required": false,
+              "displayName": "shortcode",
+              "defaultMatch": false,
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "width",
+              "type": "string",
+              "display": true,
+              "removed": false,
+              "required": false,
+              "displayName": "width",
+              "defaultMatch": false,
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "ratio",
+              "type": "string",
+              "display": true,
+              "removed": false,
+              "required": false,
+              "displayName": "ratio",
+              "defaultMatch": false,
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "video_url",
+              "type": "string",
+              "display": true,
+              "removed": false,
+              "required": false,
+              "displayName": "video_url",
+              "defaultMatch": false,
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "music",
+              "type": "string",
+              "display": true,
+              "removed": false,
+              "required": false,
+              "displayName": "music",
+              "defaultMatch": false,
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "cdn_url",
+              "type": "string",
+              "display": true,
+              "removed": false,
+              "required": false,
+              "displayName": "cdn_url",
+              "defaultMatch": false,
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "is_verified",
+              "type": "string",
+              "display": true,
+              "removed": false,
+              "required": false,
+              "displayName": "is_verified",
+              "defaultMatch": false,
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "account_id",
+              "type": "string",
+              "display": true,
+              "removed": false,
+              "required": false,
+              "displayName": "account_id",
+              "defaultMatch": false,
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "profile_followers",
+              "type": "string",
+              "display": true,
+              "removed": false,
+              "required": false,
+              "displayName": "profile_followers",
+              "defaultMatch": false,
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "tt_chain_token",
+              "type": "string",
+              "display": true,
+              "removed": false,
+              "required": false,
+              "displayName": "tt_chain_token",
+              "defaultMatch": false,
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "region",
+              "type": "string",
+              "display": true,
+              "removed": false,
+              "required": false,
+              "displayName": "region",
+              "defaultMatch": false,
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "timestamp",
+              "type": "string",
+              "display": true,
+              "removed": false,
+              "required": false,
+              "displayName": "timestamp",
+              "defaultMatch": false,
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "input",
+              "type": "string",
+              "display": true,
+              "removed": false,
+              "required": false,
+              "displayName": "input",
+              "defaultMatch": false,
+              "canBeUsedToMatch": true
+            }
+          ],
+          "mappingMode": "defineBelow",
+          "matchingColumns": [
+            "url"
+          ],
+          "attemptToConvertTypes": false,
+          "convertFieldsToString": false
+        },
+        "options": {}
+      },
+      "id": "be889d93-226e-40e4-bcaf-a89bfd373b51",
+      "name": "Google Sheets",
+      "type": "n8n-nodes-base.googleSheets",
+      "position": [
+        2112,
+        144
+      ],
+      "typeVersion": 4.6
+    },
+    {
+      "parameters": {
+        "url": "=https://api.brightdata.com/datasets/v3/snapshot/s_mbghznsg225nzgyhz8",
+        "sendQuery": true,
+        "queryParameters": {
+          "parameters": [
+            {
+              "name": "format",
+              "value": "json"
+            }
+          ]
+        },
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "Authorization",
+              "value": "Bearer YOUR_TOKEN_HERE"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "id": "1d18b0c1-76fc-4dfc-8e6b-467bfd68d899",
+      "name": "Decode Snapshot from Response",
+      "type": "n8n-nodes-base.httpRequest",
+      "position": [
+        1760,
+        144
+      ],
+      "typeVersion": 4.2
+    },
+    {
+      "parameters": {
+        "amount": 1,
+        "unit": "minutes"
+      },
+      "id": "82f227ec-c317-4b63-b32f-de94d9e4c43f",
+      "name": "Wait 1 minute",
+      "type": "n8n-nodes-base.wait",
+      "position": [
+        1120,
+        160
+      ],
+      "webhookId": "10b45556-5e91-4387-abd0-f9078b220286",
+      "typeVersion": 1.1
+    },
+    {
+      "parameters": {
+        "formTitle": "TikTok ",
+        "formFields": {
+          "values": [
+            {
+              "fieldLabel": "Keyword"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "id": "412933bc-a9dc-4cbe-b773-068f4ac78f57",
+      "name": "Accepts keyword input from the user.",
+      "type": "n8n-nodes-base.formTrigger",
+      "position": [
+        80,
+        160
+      ],
+      "webhookId": "781b36e7-1076-4ddf-9541-bab8c9d4386c",
+      "typeVersion": 2.2
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "https://api.brightdata.com/datasets/v3/trigger",
+        "sendQuery": true,
+        "queryParameters": {
+          "parameters": [
+            {
+              "name": "dataset_id",
+              "value": "gd_lu702nij2f790tmv9h"
+            },
+            {
+              "name": "include_errors",
+              "value": "true"
+            },
+            {
+              "name": "type",
+              "value": "discover_new"
+            },
+            {
+              "name": "discover_by",
+              "value": "keyword"
+            },
+            {
+              "name": "limit_per_input",
+              "value": "2"
+            }
+          ]
+        },
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "Authorization",
+              "value": "Bearer YOUR_TOKEN_HERE"
+            }
+          ]
+        },
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "=[\n  {\n    \"search_keyword\": \"{{ $json.Keyword }}\",\n    \"country\": \"\"\n  },\n  {\n    \"search_keyword\": \"{{ $json.Keyword }}\",\n    \"country\": \"\"\n  },\n  {\n    \"search_keyword\": \"{{ $json.Keyword }}\",\n    \"country\": \"\"\n  }\n]",
+        "options": {}
+      },
+      "id": "5589a2a2-ef1f-4aad-b1a3-6a3555e3e4ba",
+      "name": "Sends keyword to Bright Data's Discover API to start scraping.",
+      "type": "n8n-nodes-base.httpRequest",
+      "position": [
+        368,
+        160
+      ],
+      "typeVersion": 4.2
+    },
+    {
+      "parameters": {
+        "url": "=https://api.brightdata.com/datasets/v3/progress/{{ $json.snapshot_id }}",
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "Authorization",
+              "value": "Bearer YOUR_TOKEN_HERE"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "id": "1e23b998-606c-42e9-be92-760f432b9bdf",
+      "name": "Checks the scraping status using snapshot ID.",
+      "type": "n8n-nodes-base.httpRequest",
+      "position": [
+        768,
+        160
+      ],
+      "typeVersion": 4.2,
+      "alwaysOutputData": true
+    },
+    {
+      "parameters": {
+        "content": "🟥 1. Nœud de déclenchement de formulaire\n📌 Objectif :\n\nL'utilisateur saisit un mot-clé.\n\nCela lance le processus de scraping.\n\n",
+        "height": 340,
+        "width": 280,
+        "color": 3
+      },
+      "id": "6410ce6e-f4e8-4945-9b58-13056d2c59b9",
+      "name": "Sticky Note",
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        -16,
+        16
+      ],
+      "typeVersion": 1
+    },
+    {
+      "parameters": {
+        "content": "🟩 2. Requête HTTP (déclenchement du scraping sur Bright Data)\n🔗 Envoi d'une requête POST à Bright Data\n\nEnvoie le mot-clé à Bright Data.\n\nDéclenche le scraping à l'aide de l'ID du jeu de données.\n\nLancement de la recherche par mot-clé sur TikTok.\n\n",
+        "height": 420,
+        "width": 340,
+        "color": 4
+      },
+      "id": "8841845b-2eae-495f-ab5b-a38f00634819",
+      "name": "Sticky Note1",
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        288,
+        -64
+      ],
+      "typeVersion": 1
+    },
+    {
+      "parameters": {
+        "content": "🟦 3. Vérification de l'état d'avancement d'un instantané\n🔍 GET - snapshot status\n\nRécupère l'identifiant actuel de l'instantané (snapshot_id).\n\nVérifie si la tâche de collecte de données est terminée (status == ready).",
+        "height": 360,
+        "width": 320,
+        "color": 5
+      },
+      "id": "62026c9b-1752-4537-aba6-ee96b647f6dd",
+      "name": "Sticky Note2",
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        672,
+        0
+      ],
+      "typeVersion": 1
+    },
+    {
+      "parameters": {
+        "content": "🟪 4. Nœud IF (Vérification de l'achèvement)\n📌 Condition :\n\nSi l'instantané est prêt → passer à l'étape suivante.\n\nSinon → attendre et réessayer.",
+        "height": 360,
+        "width": 260,
+        "color": 2
+      },
+      "id": "62a3f4ec-a1b2-4ced-a6f8-584e91c7f8d9",
+      "name": "Sticky Note3",
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        1328,
+        -32
+      ],
+      "typeVersion": 1
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "version": 2,
+            "leftValue": "",
+            "caseSensitive": true,
+            "typeValidation": "strict"
+          },
+          "combinator": "or",
+          "conditions": [
+            {
+              "id": "35ed620d-b5d5-4e97-bcc5-52b283d85616",
+              "operator": {
+                "name": "filter.operator.equals",
+                "type": "string",
+                "operation": "equals"
+              },
+              "leftValue": "={{ $json.status }}",
+              "rightValue": "ready"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "id": "186bffbe-676a-45bc-9b51-62f7eb0a7cf1",
+      "name": "Check Final Status",
+      "type": "n8n-nodes-base.if",
+      "position": [
+        1408,
+        160
+      ],
+      "typeVersion": 2.2
+    },
+    {
+      "parameters": {
+        "content": "🟥 5. Nœud d'attente\n🕒 Attente d'une minute\n\nSi l'instantané n'est pas prêt, mettre en pause pendant une minute.\n\nPuis revenir à la boucle de vérification.",
+        "height": 380,
+        "width": 280,
+        "color": 6
+      },
+      "id": "631cbb4d-746d-45fe-a74c-cf422c0e34f2",
+      "name": "Sticky Note4",
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        1008,
+        -32
+      ],
+      "typeVersion": 1
+    },
+    {
+      "parameters": {
+        "content": "🟨 6. Stockage final des données\n📌 Intégration à Google Sheets :\n\nStocke les données extraites de TikTok.\n\nComprend toutes les statistiques des publications et les informations de profil.\n\n",
+        "height": 380,
+        "width": 300,
+        "color": 3
+      },
+      "id": "304379a8-b909-44ef-854a-a7f5f4a9725f",
+      "name": "Sticky Note6",
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        2016,
+        -48
+      ],
+      "typeVersion": 1
+    }
+  ],
+  "pinData": {},
+  "connections": {
+    "Wait 1 minute": {
+      "main": [
+        [
+          {
+            "node": "Check Final Status",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Check Final Status": {
+      "main": [
+        [
+          {
+            "node": "Decode Snapshot from Response",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Checks the scraping status using snapshot ID.",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Decode Snapshot from Response": {
+      "main": [
+        [
+          {
+            "node": "Google Sheets",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Accepts keyword input from the user.": {
+      "main": [
+        [
+          {
+            "node": "Sends keyword to Bright Data's Discover API to start scraping.",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Checks the scraping status using snapshot ID.": {
+      "main": [
+        [
+          {
+            "node": "Wait 1 minute",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Sends keyword to Bright Data's Discover API to start scraping.": {
+      "main": [
+        [
+          {
+            "node": "Checks the scraping status using snapshot ID.",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1"
+  },
+  "versionId": "e833c3e6-86a0-4ad7-a996-249eba4e2e8e",
+  "meta": {
+    "instanceId": "6291e02392307e3d6abc7cad2492f2892152fcce3ddbef6e07f7fefb8192f52e"
+  },
+  "id": "IlEuIoEDTzTAiEui",
+  "tags": []
+}

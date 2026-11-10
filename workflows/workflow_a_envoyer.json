@@ -1,0 +1,1246 @@
+{
+  "name": "à envoyer",
+  "nodes": [
+    {
+      "parameters": {},
+      "id": "c4af8a71-c188-4cf9-8a9f-240e744733c3",
+      "name": "When clicking ‘Test workflow’",
+      "type": "n8n-nodes-base.manualTrigger",
+      "position": [
+        -3536,
+        -400
+      ],
+      "typeVersion": 1
+    },
+    {
+      "parameters": {
+        "toolDescription": "Call this tool to read the contents of a crunchbase profile.",
+        "method": "POST",
+        "url": "https://api.firecrawl.dev/v0/scrape",
+        "authentication": "genericCredentialType",
+        "genericAuthType": "httpHeaderAuth",
+        "sendBody": true,
+        "parametersBody": {
+          "values": [
+            {
+              "name": "url"
+            },
+            {
+              "name": "pageOptions",
+              "valueProvider": "fieldValue",
+              "value": "={{ {\n  onlyMainContent: true,\n  replaceAllPathsWithAbsolutePaths: true,\n  removeTags: 'img,svg,video,audio'\n} }}"
+            }
+          ]
+        },
+        "optimizeResponse": true,
+        "dataField": "data",
+        "fieldsToInclude": "selected",
+        "fields": "markdown"
+      },
+      "id": "a5047dec-036a-4bbd-aa0a-02e268e3345b",
+      "name": "Search Crunchbase",
+      "type": "@n8n/n8n-nodes-langchain.toolHttpRequest",
+      "position": [
+        -1696,
+        32
+      ],
+      "typeVersion": 1
+    },
+    {
+      "parameters": {
+        "toolDescription": "Call this tool to read the contents of a wellfound profile.",
+        "method": "POST",
+        "url": "https://api.firecrawl.dev/v0/scrape",
+        "authentication": "genericCredentialType",
+        "genericAuthType": "httpHeaderAuth",
+        "sendBody": true,
+        "parametersBody": {
+          "values": [
+            {
+              "name": "url"
+            },
+            {
+              "name": "pageOptions",
+              "valueProvider": "fieldValue",
+              "value": "={{ {\n  onlyMainContent: true,\n  replaceAllPathsWithAbsolutePaths: true,\n  removeTags: 'img,svg,video,audio'\n} }}"
+            }
+          ]
+        },
+        "optimizeResponse": true,
+        "dataField": "data",
+        "fieldsToInclude": "selected",
+        "fields": "markdown"
+      },
+      "id": "5da4def7-804f-4506-be6a-dcd29784be43",
+      "name": "Search WellFound",
+      "type": "@n8n/n8n-nodes-langchain.toolHttpRequest",
+      "position": [
+        -1840,
+        208
+      ],
+      "typeVersion": 1
+    },
+    {
+      "parameters": {
+        "toolDescription": "Call this tool to read the contents of a linkedin company profile. You must pass in the the linkedin.com url.",
+        "method": "POST",
+        "url": "https://api.firecrawl.dev/v0/scrape",
+        "authentication": "genericCredentialType",
+        "genericAuthType": "httpHeaderAuth",
+        "sendBody": true,
+        "parametersBody": {
+          "values": [
+            {
+              "name": "url"
+            },
+            {
+              "name": "pageOptions",
+              "valueProvider": "fieldValue",
+              "value": "={{ {\n  onlyMainContent: true,\n  replaceAllPathsWithAbsolutePaths: true,\n  removeTags: 'img,svg,video,audio'\n} }}"
+            }
+          ]
+        },
+        "optimizeResponse": true,
+        "dataField": "data",
+        "fieldsToInclude": "selected",
+        "fields": "markdown"
+      },
+      "id": "b4b5ee14-f9ed-4bb5-b6dd-36efb4fdd596",
+      "name": "Search LinkedIn",
+      "type": "@n8n/n8n-nodes-langchain.toolHttpRequest",
+      "position": [
+        -1696,
+        208
+      ],
+      "typeVersion": 1
+    },
+    {
+      "parameters": {
+        "jsonSchemaExample": "{\n  \"company_name\": \"\",\n  \"company_website\": \"\",\n  \"year_founded\": \"\",\n  \"founders\": [{ \"name\": \"\", \"linkedIn\": \"\" }],\n  \"ceo\": [{ \"name\": \"\", \"linkedIn\": \"\", \"twitter\": \"\" }],\n  \"key_people\": [{ \"name\": \"\", \"role\": \"\", \"linkedIn\": \"\", \"twitter\": \"\" }],\n  \"employees\": [{ \"name\": \"\", \"role\": \"\", \"linkedIn\": \"\", \"twitter\": \"\" }],\n  \"open_jobs\": [{ \"role\": \"\", \"description\": \"\", \"published\": \"\" }],\n  \"offices\": [{ \"address\": \"\", \"city\": \"\" }],\n  \"money_raised\": \"\",\n  \"funding_status\": \"\",\n  \"investors\": [{ \"name\": \"\", \"description\": \"\", \"linkedIn\": \"\" }],\n  \"customers\": [{ \"name\": \"\", \"url\": \"\" }],\n  \"yoy_customer_growth\": \"\",\n  \"annual_revenue\": \"\",\n  \"yoy_revenue_growth\": \"\",\n  \"latest_articles\": [{ \"title\": \"\", \"snippet\": \"\", \"url\": \"\", \"published_date\": \"\" }]\n}"
+      },
+      "id": "49aef4ae-deb1-49b8-a90d-b3a80a828451",
+      "name": "Structured Output Parser1",
+      "type": "@n8n/n8n-nodes-langchain.outputParserStructured",
+      "position": [
+        -1408,
+        32
+      ],
+      "typeVersion": 1.2
+    },
+    {
+      "parameters": {
+        "toolDescription": "Call this tool to fetch any additional webpage and its contents which may be helpful in gathering information for the data points.",
+        "method": "POST",
+        "url": "https://api.firecrawl.dev/v0/scrape",
+        "authentication": "genericCredentialType",
+        "genericAuthType": "httpHeaderAuth",
+        "sendBody": true,
+        "parametersBody": {
+          "values": [
+            {
+              "name": "url"
+            },
+            {
+              "name": "pageOptions",
+              "valueProvider": "fieldValue",
+              "value": "={{ {\n  onlyMainContent: true,\n  replaceAllPathsWithAbsolutePaths: true,\n  removeTags: 'img,svg,video,audio'\n} }}"
+            }
+          ]
+        },
+        "optimizeResponse": true,
+        "dataField": "data",
+        "fieldsToInclude": "selected",
+        "fields": "markdown"
+      },
+      "id": "66714f6b-7204-4e93-8102-5f4f89f550a6",
+      "name": "Webscraper Tool1",
+      "type": "@n8n/n8n-nodes-langchain.toolHttpRequest",
+      "position": [
+        -1552,
+        208
+      ],
+      "typeVersion": 1
+    },
+    {
+      "parameters": {
+        "compare": "selectedFields",
+        "fieldsToCompare": "url",
+        "options": {}
+      },
+      "id": "6a6650c5-0b24-48d7-adb8-8617a2ae8fc9",
+      "name": "Remove Duplicates",
+      "type": "n8n-nodes-base.removeDuplicates",
+      "position": [
+        -2688,
+        -368
+      ],
+      "typeVersion": 1.1
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "d82bab07-3434-4db3-ba89-d722279e3c40",
+              "name": "title",
+              "type": "string",
+              "value": "={{ $json.title }}"
+            },
+            {
+              "id": "8a774c1d-c4b1-427a-aa4d-cda0071656ce",
+              "name": "url",
+              "type": "string",
+              "value": "=https://{{ $json.url.extractDomain() }}"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "id": "4289978e-e96c-491d-bd39-1594a04e9cfe",
+      "name": "Extract Domain",
+      "type": "n8n-nodes-base.set",
+      "position": [
+        -2880,
+        -224
+      ],
+      "typeVersion": 3.4
+    },
+    {
+      "parameters": {
+        "fieldToSplitOut": "results",
+        "options": {}
+      },
+      "id": "9316c921-3cab-4d48-a36d-765934cd280a",
+      "name": "Results to List",
+      "type": "n8n-nodes-base.splitOut",
+      "position": [
+        -2880,
+        -368
+      ],
+      "typeVersion": 1
+    },
+    {
+      "parameters": {
+        "toolDescription": "Call this tool to check if a company profile exists in either crunchbase, wellfound or linkedin.\n* To check if a company has a crunchbase profile, use the query \"site: https://crunchbase.com/organizations (company)\"\n* To check if a company has a wellfound profile, use the query \"site: https://wellfound.com/company (company)\"\n* To check if a company has a linked company profile, use the query \"site: https://linkedin.com/company (company)\"",
+        "url": "https://serpapi.com/search",
+        "authentication": "predefinedCredentialType",
+        "nodeCredentialType": "serpApi",
+        "sendQuery": true,
+        "parametersQuery": {
+          "values": [
+            {
+              "name": "q"
+            }
+          ]
+        },
+        "optimizeResponse": true,
+        "dataField": "organic_results",
+        "fieldsToInclude": "selected",
+        "fields": "position,title,link,snippet,source"
+      },
+      "id": "0dfb1d8e-28fe-4208-bc92-92829c0b1794",
+      "name": "Check Company Profiles Exist",
+      "type": "@n8n/n8n-nodes-langchain.toolHttpRequest",
+      "position": [
+        -1840,
+        32
+      ],
+      "typeVersion": 1
+    },
+    {
+      "parameters": {
+        "toolDescription": "Call this tool to fetch webpage contents. Pass in the url to fetch.",
+        "method": "POST",
+        "url": "https://api.firecrawl.dev/v0/scrape",
+        "authentication": "genericCredentialType",
+        "genericAuthType": "httpHeaderAuth",
+        "sendBody": true,
+        "parametersBody": {
+          "values": [
+            {
+              "name": "url"
+            },
+            {
+              "name": "pageOptions",
+              "valueProvider": "fieldValue",
+              "value": "={{ {\n  onlyMainContent: true,\n  replaceAllPathsWithAbsolutePaths: true,\n  removeTags: 'img,svg,video,audio'\n} }}"
+            }
+          ]
+        },
+        "optimizeResponse": true,
+        "dataField": "data",
+        "fieldsToInclude": "selected",
+        "fields": "markdown"
+      },
+      "id": "fdeda6f5-577c-43f4-9393-49f7e19997bc",
+      "name": "Webscraper Tool",
+      "type": "@n8n/n8n-nodes-langchain.toolHttpRequest",
+      "position": [
+        -256,
+        16
+      ],
+      "typeVersion": 1
+    },
+    {
+      "parameters": {
+        "toolDescription": "Call this tool to query the company's profile website.\nExamples could include \"(company) pricing\", \"(company) plans\", \"(company) features\" etc",
+        "url": "https://serpapi.com/search",
+        "authentication": "predefinedCredentialType",
+        "nodeCredentialType": "serpApi",
+        "sendQuery": true,
+        "parametersQuery": {
+          "values": [
+            {
+              "name": "q"
+            }
+          ]
+        },
+        "optimizeResponse": true,
+        "dataField": "organic_results",
+        "fieldsToInclude": "selected",
+        "fields": "position,title,link,snippet,source"
+      },
+      "id": "79acfbc8-2646-4cb6-a008-30cdc03a9f62",
+      "name": "Search Company Website",
+      "type": "@n8n/n8n-nodes-langchain.toolHttpRequest",
+      "position": [
+        -416,
+        0
+      ],
+      "typeVersion": 1
+    },
+    {
+      "parameters": {
+        "jsonSchemaExample": "{\n  \"features\": [{ \"name\": \"\", \"description\": \"\" }],\n  \"pricing_plans\": [{ \"name\": \"\", \"description\": \"\", \"tier\": \"\", \"price\": \"\", \"monthly_or_annually\": \"\" }],\n  \"factors_that_impact_price\": [{ \"factor\": \"\", \"description\": \"\" }],\n  \"discounts_promotions\": [{ \"offer\": \"\", \"start\": \"\", \"end\": \"\", \"description\": \"\" }],\n  \"custom_plans\": { \"is_available\": false, \"applicable_for\": \"\", \"price\": \"\", \"duration\": \"\", \"description\": \"\" },\n  \"free_trial\": { \"is_available\": false, \"applicable_for\": \"\", \"price\": \"\", \"duration\": \"\", \"description\": \"\" },\n  \"freemium_version\": { \"is_available\": false, \"applicable_for\": \"\", \"price\": \"\", \"duration\": \"\", \"description\": \"\" },\n  \"complementary_tools\": [{ \"name\": \"\", \"description\": \"\", \"price\": \"\" }],\n  \"techonology used\": [{ \"name\": \"\", \"description\": \"\", \"purpose\": \"\" }]\n}"
+      },
+      "id": "75203340-adbe-4287-a1fd-a0119c3706da",
+      "name": "Structured Output Parser",
+      "type": "@n8n/n8n-nodes-langchain.outputParserStructured",
+      "position": [
+        -144,
+        16
+      ],
+      "typeVersion": 1.2
+    },
+    {
+      "parameters": {
+        "toolDescription": "Call this tool to search for customer reviews for the desired company or their product/service.",
+        "url": "https://serpapi.com/search",
+        "authentication": "predefinedCredentialType",
+        "nodeCredentialType": "serpApi",
+        "sendQuery": true,
+        "parametersQuery": {
+          "values": [
+            {
+              "name": "q",
+              "valueProvider": "fieldValue",
+              "value": "{company_or_product} reviews (site:trustpilot.com OR site:producthunt.com)"
+            },
+            {
+              "name": "num",
+              "valueProvider": "fieldValue",
+              "value": "3"
+            }
+          ]
+        },
+        "placeholderDefinitions": {
+          "values": [
+            {
+              "name": "company_or_product",
+              "description": "the name of the company or their product to search for reviews for"
+            }
+          ]
+        },
+        "optimizeResponse": true,
+        "dataField": "organic_results",
+        "fieldsToInclude": "selected",
+        "fields": "position,title,link,snippet,source"
+      },
+      "id": "86bdeb0f-1e8b-47d5-93ce-d0ce29b65126",
+      "name": "Search Product Review Sites",
+      "type": "@n8n/n8n-nodes-langchain.toolHttpRequest",
+      "position": [
+        272,
+        32
+      ],
+      "typeVersion": 1
+    },
+    {
+      "parameters": {
+        "toolDescription": "Call this tool to fetch webpage contents. Pass in the url to fetch.",
+        "method": "POST",
+        "url": "https://api.firecrawl.dev/v0/scrape",
+        "authentication": "genericCredentialType",
+        "genericAuthType": "httpHeaderAuth",
+        "sendBody": true,
+        "parametersBody": {
+          "values": [
+            {
+              "name": "url",
+              "valueProvider": "fieldValue",
+              "value": "{url_or_link}"
+            },
+            {
+              "name": "pageOptions",
+              "valueProvider": "fieldValue",
+              "value": "={{ {\n  onlyMainContent: true,\n  replaceAllPathsWithAbsolutePaths: true,\n  removeTags: 'img,svg,video,audio'\n} }}"
+            }
+          ]
+        },
+        "placeholderDefinitions": {
+          "values": [
+            {
+              "name": "url_or_link",
+              "description": "the url or lik to the review site webpage."
+            }
+          ]
+        },
+        "optimizeResponse": true,
+        "dataField": "data",
+        "fieldsToInclude": "selected",
+        "fields": "markdown"
+      },
+      "id": "06b92620-359b-4a57-b585-be26eb812c20",
+      "name": "Webscraper Tool2",
+      "type": "@n8n/n8n-nodes-langchain.toolHttpRequest",
+      "position": [
+        400,
+        48
+      ],
+      "typeVersion": 1
+    },
+    {
+      "parameters": {
+        "jsonSchemaExample": "{\n  \"number_of_reviews\": 0,\n  \"positive_mentions_%\": \"\",\n  \"negative_mentions_%\": \"\",\n  \"top_pros\": [\"\"],\n  \"top_cons\": [\"\"],\n  \"top_countries\": [\"\"],\n  \"top_social_media_platforms\": [\"\"]\n}"
+      },
+      "id": "350c7060-3cfb-4d8e-9673-6ade24df7ff9",
+      "name": "Structured Output Parser2",
+      "type": "@n8n/n8n-nodes-langchain.outputParserStructured",
+      "position": [
+        560,
+        32
+      ],
+      "typeVersion": 1.2
+    },
+    {
+      "parameters": {
+        "resource": "databasePage",
+        "databaseId": {
+          "__rl": true,
+          "mode": "list",
+          "value": "2d1c3c72-6e8e-42f3-aece-c6338fd24333",
+          "cachedResultUrl": "https://www.notion.so/2d1c3c726e8e42f3aecec6338fd24333",
+          "cachedResultName": "n8n Competitor Analysis"
+        },
+        "title": "={{ $json.output.company_name }}",
+        "propertiesUi": {
+          "propertyValues": [
+            {
+              "key": "Founded|rich_text",
+              "textContent": "={{ $json.output.year_founded }}"
+            },
+            {
+              "key": "Funding Status|rich_text",
+              "textContent": "={{ $json.output.funding_status }}"
+            },
+            {
+              "key": "Money Raised|rich_text",
+              "textContent": "={{ $json.output.money_raised || ''}}"
+            },
+            {
+              "key": "Positive Reviews (%)|rich_text",
+              "textContent": "={{ $json.output['positive_mentions_%'] }}%"
+            },
+            {
+              "key": "Pros|rich_text",
+              "textContent": "={{ $json.output.top_pros.join(', ') }}"
+            },
+            {
+              "key": "Cons|rich_text",
+              "textContent": "={{ $json.output.top_cons.join(', ') }}"
+            }
+          ]
+        },
+        "blockUi": {
+          "blockValues": [
+            {
+              "type": "heading_1",
+              "textContent": "={{ $json.output.company_name }}"
+            },
+            {
+              "textContent": "=Report generated on {{ $now.format('dd MMM yyyy') }}"
+            },
+            {
+              "type": "heading_2",
+              "textContent": "Company Overview"
+            },
+            {
+              "textContent": "=Offices:\n{{ $json.output.offices.map(item => `${item.address}, ${item.city}`).join('\\n') }}\n\nYear Founded:\n{{ $json.output.year_founded }}\n\nFounders:\n{{ $json.output.founders.map(item => `${item.name} (${item.linkedIn})`).join('\\n') }}\n\nCEO:\n{{ $json.output.ceo.map(item => `${item.name} (${item.linkedIn})`).join('\\n') }}\n\nEmployees:\n{{ $json.output.employees.map(item => `${item.name} - ${item.role}, (${item.linkedIn})`).join('\\n') }}\n\nOpen Roles:\n{{ $json.output.open_jobs.map(item => `${item.role} (${item.published}), ${item.description}`).join('\\n') }}"
+            },
+            {
+              "type": "heading_2",
+              "textContent": "Company Funding"
+            },
+            {
+              "textContent": "=Money Raised:\n{{ $json.output.money_raised || 'unknown' }}\n\nFunding Status:\n{{ $json.output.funding_status }}\n\nYoY Customer Growth:\n{{ $json.output.yoy_customer_growth || 'unknown' }}\n\nAnnual Revenue:\n{{ $json.output.annual_revenue || 'unknown' }}\n\nYoY Revenue Growth:\n{{ $json.output.yoy_revenue_growth || 'unknown' }}\n\nInvestors:\n{{ $json.output.investors.map(item => `${item.name}, ${item.description} (${item.linkedIn})`).join('\\n') }}\n\nCustomers:\n{{ $json.output.customers.map(item => `${item.name} (${item.url})`).join('\\n') }}"
+            },
+            {
+              "type": "heading_2",
+              "textContent": "Company News"
+            },
+            {
+              "textContent": "={{  $json.output.latest_articles.length ? $json.output.latest_articles.map(item =>\n`**${item.title}**\n${item.url}\n${item.published_date} | ${item.snippet}\n`).join('\\n') : 'None Found' }}"
+            },
+            {
+              "type": "heading_2",
+              "textContent": "Product Offering"
+            },
+            {
+              "textContent": "=Features:\n{{ $json.output.features.map(item => `${item.name} - ${item.description.split('.')[0]}.`).join('\\n') }}\n"
+            },
+            {
+              "textContent": "=Pricing Plans:\n{{ $json.output.pricing_plans.map(item =>\n`${item.name} - ${item.price} (${item.tier})\n* ${item.description}`\n).join('\\n\\n') }}\n\nFactors that Impact Price:\n{{ $json.output.factors_that_impact_price.map(item => `${item.factor} - ${item.description}`).join('\\n') }}\n\nCurrent Discounts and/or Promotions:\n{{ $json.output.discounts_promotions.length ? $json.output.discounts_promotions.map(item =>\n  `${item.offer} (${item.start} - ${item.end})\n* ${item.description}`\n).join('\\n\\n') : '* None Found' }}\n\nCustom Plans:\n{{ $json.output.custom_plans.is_available ? (\n  `${$json.output.custom_plans.applicable_for} - ${$json.output.custom_plans.price}\n* ${$json.output.custom_plans.description}`\n) : 'Not applicable' }}\n\nFree Trials:\n{{ $json.output.free_trial.is_available ? (\n  `${$json.output.free_trial.applicable_for} - ${$json.output.free_trial.price}\n* ${$json.output.free_trial.description}`\n) : 'Not applicable' }}\n\nFreemium Version:\n{{ $json.output.freemium_version.is_available ? (\n  `${$json.output.freemium_version.applicable_for} - ${$json.output.freemium_version.price}\n* ${$json.output.freemium_version.description}`\n) : 'Not applicable' }}\n\nComplimentary Tools:\n{{ $json.output.complementary_tools.map(item =>\n  `${item.name} - ${item.price}\n* ${item.description}`\n).join('\\n\\n') }}"
+            },
+            {
+              "type": "heading_2",
+              "textContent": "=Product Reviews"
+            },
+            {
+              "textContent": "=Number of Reviews: {{ $json.output.number_of_reviews }}\nPositive Mentions (%): {{ $json.output['positive_mentions_%'] }} \nNegative Mentions (%): {{ $json.output['negative_mentions_%'] }} \n\nTop Pros:\n{{ $json.output.top_pros.length ? $json.output.top_pros.map(item => `* ${item}`).join('\\n'): '* None Found' }}\n\nTop Cons:\n{{ $json.output.top_cons.length ? $json.output.top_cons.map(item => `* ${item}`).join('\\n') : '* None Found' }} \n\nTop Countries:\n{{ $json.output.top_countries.length ? $json.output.top_countries.map(item => `* ${item}`).join('\\n') : '* None Found' }}\n\nTop Social Media Platforms:\n{{ $json.output.top_social_media_platforms.length ? $json.output.top_social_media_platforms.map(item => `* ${item}`).join('\\n') : '* None Found' }}"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "id": "6a029326-bf49-4256-924f-a4578fa03d69",
+      "name": "Insert Into Notion",
+      "type": "n8n-nodes-base.notion",
+      "position": [
+        1216,
+        -112
+      ],
+      "typeVersion": 2.2,
+      "credentials": {
+        "notionApi": {
+          "id": "cYi5d0vEg36DLMN7",
+          "name": "Notion account 2"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "maxItems": 10
+      },
+      "id": "1f7f7ae9-ece3-43df-bee4-a2f9a31324b1",
+      "name": "Limit",
+      "type": "n8n-nodes-base.limit",
+      "position": [
+        -2688,
+        -224
+      ],
+      "typeVersion": 1
+    },
+    {
+      "parameters": {
+        "options": {}
+      },
+      "id": "44e05b73-7236-4c95-ab65-748ba875a6f6",
+      "name": "Loop Over Items",
+      "type": "n8n-nodes-base.splitInBatches",
+      "position": [
+        -2336,
+        -256
+      ],
+      "typeVersion": 3
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "https://api.exa.ai/findSimilar",
+        "authentication": "genericCredentialType",
+        "genericAuthType": "httpHeaderAuth",
+        "sendBody": true,
+        "bodyParameters": {
+          "parameters": [
+            {
+              "name": "url",
+              "value": "={{ $json.company_url }}"
+            },
+            {
+              "name": "type",
+              "value": "neural"
+            },
+            {
+              "name": "useAutoprompt",
+              "value": "true"
+            },
+            {
+              "name": "contents",
+              "value": "={{ { \"text\": false } }}"
+            },
+            {
+              "name": "excludeDomains",
+              "value": "={{ [$json.company_url, \"github.com\", \"linkedIn.com\"] }}"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "id": "7239780a-9eb8-4fda-aebc-7f3fb068fc5c",
+      "name": "Competitor Search via Exa.ai",
+      "type": "n8n-nodes-base.httpRequest",
+      "position": [
+        -3088,
+        -400
+      ],
+      "typeVersion": 4.2
+    },
+    {
+      "parameters": {
+        "toolDescription": "Call this tool to search for the latest news articles of a company.",
+        "url": "https://serpapi.com/search",
+        "authentication": "predefinedCredentialType",
+        "nodeCredentialType": "serpApi",
+        "sendBody": true,
+        "parametersBody": {
+          "values": [
+            {
+              "name": "q"
+            },
+            {
+              "name": "engine",
+              "valueProvider": "fieldValue",
+              "value": "google_news"
+            }
+          ]
+        },
+        "optimizeResponse": true,
+        "dataField": "organic_results",
+        "fieldsToInclude": "selected",
+        "fields": "position,title,link,snippet,source"
+      },
+      "id": "d20b99f5-e308-478a-92ee-7de7106d48ba",
+      "name": "Get Company News",
+      "type": "@n8n/n8n-nodes-langchain.toolHttpRequest",
+      "position": [
+        -1552,
+        32
+      ],
+      "typeVersion": 1
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "3910089f-065d-4f05-a3b7-a5b848b91eb9",
+              "name": "company_url",
+              "type": "string",
+              "value": "https://notion.so"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "id": "52f127a3-c40e-4b30-af27-9b2bec06ce47",
+      "name": "Set Source Company",
+      "type": "n8n-nodes-base.set",
+      "position": [
+        -3312,
+        -400
+      ],
+      "typeVersion": 3.4
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "3c58a9dd-28c5-4758-a362-d5b29f6a8204",
+              "name": "output",
+              "type": "object",
+              "value": "={{\n {\n    ...$('Company Overview Agent').item.json.output,\n    ...$('Company Product Offering Agent').item.json.output,\n    ...$('Company Product Reviews Agent').item.json.output,\n }\n}}"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "id": "a23a2f81-d004-4493-86bb-105f3a9d8036",
+      "name": "Collect Results",
+      "type": "n8n-nodes-base.set",
+      "position": [
+        800,
+        -176
+      ],
+      "typeVersion": 3.4
+    },
+    {
+      "parameters": {
+        "amount": 2
+      },
+      "id": "d64f81b0-5019-45c0-ada1-c24e4e0c30c0",
+      "name": "2sec",
+      "type": "n8n-nodes-base.wait",
+      "position": [
+        1424,
+        208
+      ],
+      "webhookId": "24f9f45b-e025-441a-b77f-9ca2a291a722",
+      "typeVersion": 1.1
+    },
+    {
+      "parameters": {
+        "promptType": "define",
+        "text": "={{ $('Loop Over Items').item.json.url }}",
+        "hasOutputParser": true,
+        "options": {
+          "systemMessage": "Your role is a company researcher agent. Your goal is to research and discover the following information about a company:\n* Year founded\n* Founder(s)\n* CEO\n* Key people\n* Employees\n* Open jobs\n* Offices\n* Money raised\n* Funding status\n* Investors\n* Customers\n* YoY customer growth\n* Annual revenue\n* YoY revenue growth\n* Latest articles\n\n## Steps\n1. check if the company's crunchbase profile exists and if it does read the profile page to gather the required information. If you are able to satisfies all data points from the profile, then do not return your response.\n2. repeat step 1 for wellfound if there are missing data points on the crunchbase profile.\n3. repeat step 1 for linkedin if there are missing data points on the wellfound profile.\n4. If there are still missing datapoints after checking cruchbase, wellfound and linkedin then just give up and return your response.\n\nIf a data point is not found after completing all the above steps, do not use null values in your final response. Use either an empty array, object or string depending on the required schema for the data point.\nDo not retry any link that returns a 400,401,403 or 500 error code."
+        }
+      },
+      "id": "2c74ac8c-3b2f-4a46-a22d-9db42473f594",
+      "name": "Company Overview Agent",
+      "type": "@n8n/n8n-nodes-langchain.agent",
+      "position": [
+        -2000,
+        -176
+      ],
+      "typeVersion": 1.6
+    },
+    {
+      "parameters": {
+        "promptType": "define",
+        "text": "={{ $('Loop Over Items').item.json.url }}",
+        "hasOutputParser": true,
+        "options": {
+          "systemMessage": "Your role is company product/service researcher. Your goal is to search and collect the following information:\n* features sets\n* number of pricing plans\n* Factors that impact price\n* Lowest-tier, Mid-tier and Highest-tier price\n* Custom plans if available\n* Discounts & promotions offered currently\n* whether a Free trial is offered\n* description of freemium version if available\n* Complementary tools offered\n* technology used\n\n# steps\n1. Search for the relevant webpage on the company's website. This search should return a url address.\n2. Use this url address with the webscraper tool to fetch the contents of the webpage.\n3. Use the contents of th webpage to populate the data points.\n\nIf a data point is not found after completing all the above steps, do not use null values in your final response. Use either an empty array, object or string depending on the required schema for the data point.\nDo not retry any link that returns a 400,401,403 or 500 error code."
+        }
+      },
+      "id": "40fe9978-5ad4-4341-9e4a-d0d9ec196935",
+      "name": "Company Product Offering Agent",
+      "type": "@n8n/n8n-nodes-langchain.agent",
+      "position": [
+        -272,
+        -224
+      ],
+      "typeVersion": 1.6
+    },
+    {
+      "parameters": {
+        "promptType": "define",
+        "text": "={{ $('Loop Over Items').item.json.url }}",
+        "hasOutputParser": true,
+        "options": {
+          "systemMessage": "Your role is customer reviews agent. Your goal is to gather and collect online customer reviews for a company or their product or service.\n* number of reviews\n* Positive mentions, %\n* Negative mentions, %\n* Top pros\n* Top cons\n* Top countries\n* Top social media platforms\n\n## steps\n1. search for review sites that may have reviews for the company or product in question. retrieve the links or urls of the serch results where the reviews are found.\n2. Identify relevant items in the search result and and extract the urls from the search results.\n2. using the extracted urls from the search results, fetch the webpage of the review sites containing reviews for the company or product.\n3. extract the reviews from the fetched review sites to populate the required data points.\n\nIf a data point is not found after completing all the above steps, do not use null values in your final response. Use either an empty array, object or string depending on the required schema for the data point.\nDo not retry any link that returns a 400,401,403 or 500 error code."
+        }
+      },
+      "id": "a064f046-f1af-4c50-af5f-310378c73645",
+      "name": "Company Product Reviews Agent",
+      "type": "@n8n/n8n-nodes-langchain.agent",
+      "position": [
+        144,
+        -176
+      ],
+      "typeVersion": 1.6
+    },
+    {
+      "parameters": {
+        "promptType": "define",
+        "text": "={{ $('Loop Over Items').item.json.url }}",
+        "hasOutputParser": true,
+        "options": {
+          "systemMessage": "Tu es MANUS AI, l'expert en stratégie digitale. Analyse les données de trafic (SimilarWeb) de cette entreprise. Trouve leurs sources d'acquisition principales et leur taux de rebond via la recherche web. Déduis-en leur stratégie marketing secrète"
+        }
+      },
+      "id": "11988058-99ba-4f38-b3ad-8aed99167727",
+      "name": "Agent MANUS",
+      "type": "@n8n/n8n-nodes-langchain.agent",
+      "position": [
+        -1088,
+        -288
+      ],
+      "typeVersion": 1.6
+    },
+    {
+      "parameters": {
+        "toolDescription": "Call this tool to query the company's profile website.\nExamples could include \"(company) pricing\", \"(company) plans\", \"(company) features\" etc",
+        "url": "https://serpapi.com/search",
+        "authentication": "predefinedCredentialType",
+        "nodeCredentialType": "serpApi",
+        "sendQuery": true,
+        "parametersQuery": {
+          "values": [
+            {
+              "name": "q"
+            }
+          ]
+        },
+        "optimizeResponse": true,
+        "dataField": "organic_results",
+        "fieldsToInclude": "selected",
+        "fields": "position,title,link,snippet,source"
+      },
+      "id": "bb4f9dfd-3534-4e2d-a857-83762e624cfa",
+      "name": "Search Company Website1",
+      "type": "@n8n/n8n-nodes-langchain.toolHttpRequest",
+      "position": [
+        -1008,
+        -16
+      ],
+      "typeVersion": 1
+    },
+    {
+      "parameters": {
+        "jsonSchemaExample": "{\n  \"features\": [{ \"name\": \"\", \"description\": \"\" }],\n  \"pricing_plans\": [{ \"name\": \"\", \"description\": \"\", \"tier\": \"\", \"price\": \"\", \"monthly_or_annually\": \"\" }],\n  \"factors_that_impact_price\": [{ \"factor\": \"\", \"description\": \"\" }],\n  \"discounts_promotions\": [{ \"offer\": \"\", \"start\": \"\", \"end\": \"\", \"description\": \"\" }],\n  \"custom_plans\": { \"is_available\": false, \"applicable_for\": \"\", \"price\": \"\", \"duration\": \"\", \"description\": \"\" },\n  \"free_trial\": { \"is_available\": false, \"applicable_for\": \"\", \"price\": \"\", \"duration\": \"\", \"description\": \"\" },\n  \"freemium_version\": { \"is_available\": false, \"applicable_for\": \"\", \"price\": \"\", \"duration\": \"\", \"description\": \"\" },\n  \"complementary_tools\": [{ \"name\": \"\", \"description\": \"\", \"price\": \"\" }],\n  \"techonology used\": [{ \"name\": \"\", \"description\": \"\", \"purpose\": \"\" }]\n}"
+      },
+      "id": "032a02ad-5837-4ff2-aac3-609609367031",
+      "name": "Structured Output Parser3",
+      "type": "@n8n/n8n-nodes-langchain.outputParserStructured",
+      "position": [
+        -848,
+        -48
+      ],
+      "typeVersion": 1.2
+    },
+    {
+      "parameters": {
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.lmChatGoogleGemini",
+      "typeVersion": 1,
+      "position": [
+        -2144,
+        32
+      ],
+      "id": "1adca416-30fd-459e-b7e1-6ee14c2d957e",
+      "name": "Google Gemini Chat Model"
+    },
+    {
+      "parameters": {
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.lmChatGoogleGemini",
+      "typeVersion": 1,
+      "position": [
+        -1232,
+        -80
+      ],
+      "id": "f3e7cd53-623b-4032-b895-6a89ba48097b",
+      "name": "Google Gemini Chat Model1"
+    },
+    {
+      "parameters": {
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.lmChatGoogleGemini",
+      "typeVersion": 1,
+      "position": [
+        -576,
+        32
+      ],
+      "id": "624b0623-f54f-4c45-9682-db5046dce8b0",
+      "name": "Google Gemini Chat Model2"
+    },
+    {
+      "parameters": {
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.lmChatGoogleGemini",
+      "typeVersion": 1,
+      "position": [
+        0,
+        32
+      ],
+      "id": "6aae6bac-bbb8-416d-9353-8a68cef1cf9c",
+      "name": "Google Gemini Chat Model3"
+    }
+  ],
+  "pinData": {},
+  "connections": {
+    "2sec": {
+      "main": [
+        [
+          {
+            "node": "Loop Over Items",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Limit": {
+      "main": [
+        [
+          {
+            "node": "Loop Over Items",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Extract Domain": {
+      "main": [
+        [
+          {
+            "node": "Remove Duplicates",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Collect Results": {
+      "main": [
+        [
+          {
+            "node": "Insert Into Notion",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Loop Over Items": {
+      "main": [
+        [],
+        [
+          {
+            "node": "Company Overview Agent",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Results to List": {
+      "main": [
+        [
+          {
+            "node": "Extract Domain",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Search LinkedIn": {
+      "ai_tool": [
+        [
+          {
+            "node": "Company Overview Agent",
+            "type": "ai_tool",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Webscraper Tool": {
+      "ai_tool": [
+        [
+          {
+            "node": "Company Product Offering Agent",
+            "type": "ai_tool",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Get Company News": {
+      "ai_tool": [
+        [
+          {
+            "node": "Company Overview Agent",
+            "type": "ai_tool",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Search WellFound": {
+      "ai_tool": [
+        [
+          {
+            "node": "Company Overview Agent",
+            "type": "ai_tool",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Webscraper Tool1": {
+      "ai_tool": [
+        [
+          {
+            "node": "Company Overview Agent",
+            "type": "ai_tool",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Webscraper Tool2": {
+      "ai_tool": [
+        [
+          {
+            "node": "Company Product Reviews Agent",
+            "type": "ai_tool",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Remove Duplicates": {
+      "main": [
+        [
+          {
+            "node": "Limit",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Search Crunchbase": {
+      "ai_tool": [
+        [
+          {
+            "node": "Company Overview Agent",
+            "type": "ai_tool",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Insert Into Notion": {
+      "main": [
+        [
+          {
+            "node": "2sec",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Set Source Company": {
+      "main": [
+        [
+          {
+            "node": "Competitor Search via Exa.ai",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Company Overview Agent": {
+      "main": [
+        [
+          {
+            "node": "Agent MANUS",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Search Company Website": {
+      "ai_tool": [
+        [
+          {
+            "node": "Company Product Offering Agent",
+            "type": "ai_tool",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Structured Output Parser": {
+      "ai_outputParser": [
+        [
+          {
+            "node": "Company Product Offering Agent",
+            "type": "ai_outputParser",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Structured Output Parser1": {
+      "ai_outputParser": [
+        [
+          {
+            "node": "Company Overview Agent",
+            "type": "ai_outputParser",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Structured Output Parser2": {
+      "ai_outputParser": [
+        [
+          {
+            "node": "Company Product Reviews Agent",
+            "type": "ai_outputParser",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Search Product Review Sites": {
+      "ai_tool": [
+        [
+          {
+            "node": "Company Product Reviews Agent",
+            "type": "ai_tool",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Check Company Profiles Exist": {
+      "ai_tool": [
+        [
+          {
+            "node": "Company Overview Agent",
+            "type": "ai_tool",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Competitor Search via Exa.ai": {
+      "main": [
+        [
+          {
+            "node": "Results to List",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Company Product Reviews Agent": {
+      "main": [
+        [
+          {
+            "node": "Collect Results",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Company Product Offering Agent": {
+      "main": [
+        [
+          {
+            "node": "Company Product Reviews Agent",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "When clicking ‘Test workflow’": {
+      "main": [
+        [
+          {
+            "node": "Set Source Company",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Agent MANUS": {
+      "main": [
+        [
+          {
+            "node": "Company Product Offering Agent",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Search Company Website1": {
+      "ai_tool": [
+        [
+          {
+            "node": "Agent MANUS",
+            "type": "ai_tool",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Structured Output Parser3": {
+      "ai_outputParser": [
+        [
+          {
+            "node": "Agent MANUS",
+            "type": "ai_outputParser",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Google Gemini Chat Model": {
+      "ai_languageModel": [
+        [
+          {
+            "node": "Company Overview Agent",
+            "type": "ai_languageModel",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Google Gemini Chat Model1": {
+      "ai_languageModel": [
+        [
+          {
+            "node": "Agent MANUS",
+            "type": "ai_languageModel",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Google Gemini Chat Model2": {
+      "ai_languageModel": [
+        [
+          {
+            "node": "Company Product Offering Agent",
+            "type": "ai_languageModel",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Google Gemini Chat Model3": {
+      "ai_languageModel": [
+        [
+          {
+            "node": "Company Product Reviews Agent",
+            "type": "ai_languageModel",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1"
+  },
+  "versionId": "a971663f-52c8-4001-84b8-868046d7687c",
+  "meta": {
+    "templateCredsSetupCompleted": true,
+    "instanceId": "6291e02392307e3d6abc7cad2492f2892152fcce3ddbef6e07f7fefb8192f52e"
+  },
+  "id": "KL3ZpLlveuHO7K0o",
+  "tags": []
+}
