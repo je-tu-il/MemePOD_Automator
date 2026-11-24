@@ -3,11 +3,12 @@ Unit and Integration Tests for MemePOD Automator
 """
 import unittest
 import os
+import tempfile
+from unittest.mock import patch
 import json
 import urllib.request
 import urllib.parse
 import threading
-import time
 import socketserver
 
 import server
@@ -15,21 +16,23 @@ import server
 class TestMemePOD(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
-        cls.port = 8094  # Test port
-        server.PORT = cls.port
-        cls.httpd = socketserver.TCPServer(("", cls.port), server.MemePODHandler)
-        cls.thread = threading.Thread(target=cls.httpd.serve_forever)
-        cls.thread.daemon = True
-        cls.thread.start()
-        time.sleep(0.3)
+        database = tempfile.TemporaryDirectory()
+        cls.addClassCleanup(database.cleanup)
+        engine = server.AuthEngine(os.path.join(database.name, "accounts.db"))
+        auth_patch = patch.object(server, "auth_engine", engine)
+        auth_patch.start()
+        cls.addClassCleanup(auth_patch.stop)
 
-    @classmethod
-    def tearDownClass(cls):
-        cls.httpd.shutdown()
-        cls.httpd.server_close()
+        cls.httpd = socketserver.TCPServer(("127.0.0.1", 0), server.MemePODHandler)
+        cls.port = cls.httpd.server_address[1]
+        cls.addClassCleanup(cls.httpd.server_close)
+        cls.thread = threading.Thread(target=cls.httpd.serve_forever, daemon=True)
+        cls.thread.start()
+        cls.addClassCleanup(cls.thread.join)
+        cls.addClassCleanup(cls.httpd.shutdown)
 
     def test_health_check(self):
-        url = f"http://localhost:{self.port}/health"
+        url = f"http://127.0.0.1:{self.port}/health"
         req = urllib.request.Request(url)
         with urllib.request.urlopen(req, timeout=5) as resp:
             self.assertEqual(resp.status, 200)
@@ -38,7 +41,7 @@ class TestMemePOD(unittest.TestCase):
             self.assertEqual(data["service"], "MemePOD Automator")
 
     def test_workflows_list(self):
-        url = f"http://localhost:{self.port}/api/workflows"
+        url = f"http://127.0.0.1:{self.port}/api/workflows"
         req = urllib.request.Request(url)
         with urllib.request.urlopen(req, timeout=5) as resp:
             self.assertEqual(resp.status, 200)
@@ -50,7 +53,7 @@ class TestMemePOD(unittest.TestCase):
             self.assertIn("workflow_a_envoyer.json", filenames)
 
     def test_calc_margin(self):
-        url = f"http://localhost:{self.port}/api/calc_margin"
+        url = f"http://127.0.0.1:{self.port}/api/calc_margin"
         payload = {
             "retail_price": 30.0,
             "cost_price": 10.0,
@@ -74,8 +77,9 @@ class TestMemePOD(unittest.TestCase):
             self.assertAlmostEqual(metrics["net_profit_per_unit"], 8.5, places=1)
             self.assertEqual(metrics["monthly_net_profit"], 850.0)
 
+    @patch.object(server, "GEMINI_API_KEY", "")
     def test_slogan_generator(self):
-        url = f"http://localhost:{self.port}/api/generate_slogan"
+        url = f"http://127.0.0.1:{self.port}/api/generate_slogan"
         payload = {"niche": "dev", "tone": "Satirique"}
         req = urllib.request.Request(
             url,
@@ -91,7 +95,7 @@ class TestMemePOD(unittest.TestCase):
 
     def test_auth_routes_and_payload(self):
         # Test Register
-        url = f"http://localhost:{self.port}/api/auth/register"
+        url = f"http://127.0.0.1:{self.port}/api/auth/register"
         payload = {"email": "podseller@store.com", "password": "StoreSecret2026", "name": "POD Master"}
         req = urllib.request.Request(
             url,
@@ -106,7 +110,7 @@ class TestMemePOD(unittest.TestCase):
             self.assertEqual(data["data"]["user"]["email"], "podseller@store.com")
 
         # Test Auth /me with Bearer token
-        url_me = f"http://localhost:{self.port}/api/auth/me"
+        url_me = f"http://127.0.0.1:{self.port}/api/auth/me"
         req_me = urllib.request.Request(
             url_me,
             headers={"Authorization": f"Bearer {token}"}

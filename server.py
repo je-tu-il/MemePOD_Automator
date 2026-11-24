@@ -20,7 +20,7 @@ from auth_engine import AuthEngine, handle_auth_routes, get_authenticated_user
 PORT = 8084
 WORKFLOWS_DIR = os.path.join(BASE_DIR, "workflows")
 auth_engine = AuthEngine(os.path.join(BASE_DIR, "accounts.db"))
-GEMINI_API_KEY = os.environ.get("GEMINI_API_KEY", "AQ.Ab8RN6KlJXPmg_5XQ399c4j_kSsm098e9u01923")
+GEMINI_API_KEY = os.environ.get("GEMINI_API_KEY", "").strip()
 
 FALLBACK_SLOGANS = {
     "dev": [
@@ -39,6 +39,9 @@ FALLBACK_SLOGANS = {
 }
 
 def query_gemini_slogan(niche, tone):
+    if not GEMINI_API_KEY:
+        return local_slogans(niche)
+
     url = f"https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent?key={GEMINI_API_KEY}"
     prompt = f"""Tu es un directeur artistique et stratège E-commerce Print-On-Demand (POD) viral sur TikTok.
 Niche cible: {niche}
@@ -78,24 +81,28 @@ Format de réponse: JSON pur uniquement, sans markdown:
             if text.endswith("```"):
                 text = text[:-3]
             return json.loads(text.strip())
-    except Exception as e:
-        print(f"[Gemini API fallback] {e}")
-        key = "dev"
-        for k in FALLBACK_SLOGANS:
-            if k in niche.lower():
-                key = k
-                break
-        res = []
-        for item in FALLBACK_SLOGANS[key]:
-            res.append({
-                "slogan": item["slogan"],
-                "visual": item["visual"],
-                "product": item["product"],
-                "target": f"Passionnés de {niche} (18-35 ans)",
-                "hashtags": [f"#{niche.replace(' ', '')}", "#PrintOnDemand", "#TikTokShop", "#Trend"],
-                "roas_est": item["roas"]
-            })
-        return res
+    except Exception as error:
+        print(f"[Gemini API fallback] {type(error).__name__}")
+        return local_slogans(niche)
+
+
+def local_slogans(niche):
+    key = "dev"
+    for k in FALLBACK_SLOGANS:
+        if k in niche.lower():
+            key = k
+            break
+    res = []
+    for item in FALLBACK_SLOGANS[key]:
+        res.append({
+            "slogan": item["slogan"],
+            "visual": item["visual"],
+            "product": item["product"],
+            "target": f"Passionnés de {niche} (18-35 ans)",
+            "hashtags": [f"#{niche.replace(' ', '')}", "#PrintOnDemand", "#TikTokShop", "#Trend"],
+            "roas_est": item["roas"]
+        })
+    return res
 
 class MemePODHandler(http.server.SimpleHTTPRequestHandler):
     def end_headers(self):
